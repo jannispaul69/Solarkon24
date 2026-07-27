@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
+/*
+ * Solarkon design tokens.
+ *
+ * All brand colors live here as CSS variables and are mapped into the
+ * Tailwind theme below. Components must use the token utilities
+ * (bg-primary, text-navy, …) instead of hard-coded hex values.
+ *
+ * Contrast notes (against white / page background):
+ *  - primary  #1463d6  → 5.5:1  (AA for normal text, usable as text + button bg)
+ *  - navy     #0b2a4a  → 13.9:1 (headings)
+ *  - ink      #33404f  → 10.0:1 (body text)
+ *  - muted    #52657a  → 5.9:1  (secondary text, AA)
+ *  - accent   #38bdf8  → 2.1:1  → decorative only, never text on light bg
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sk-primary: #1463d6;
+  --sk-primary-hover: #104fae;
+  --sk-primary-active: #0d4293;
+  --sk-navy: #0b2a4a;
+  --sk-sky: #dceeff;
+  --sk-sky-soft: #eef6ff;
+  --sk-accent: #38bdf8;
+  --sk-page: #f7fafd;
+  --sk-white: #ffffff;
+
+  --sk-ink: #33404f;
+  --sk-muted: #52657a;
+  --sk-border: #dbe4ee;
+  --sk-border-strong: #b9c8d8;
+
+  --sk-success: #15803d;
+  --sk-success-soft: #ecfdf3;
+  --sk-warning: #b45309;
+  --sk-warning-soft: #fff7ed;
+  --sk-error: #b91c1c;
+  --sk-error-soft: #fef2f2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-primary: var(--sk-primary);
+  --color-primary-hover: var(--sk-primary-hover);
+  --color-primary-active: var(--sk-primary-active);
+  --color-navy: var(--sk-navy);
+  --color-sky: var(--sk-sky);
+  --color-sky-soft: var(--sk-sky-soft);
+  --color-accent: var(--sk-accent);
+  --color-page: var(--sk-page);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: var(--sk-ink);
+  --color-muted: var(--sk-muted);
+  --color-line: var(--sk-border);
+  --color-line-strong: var(--sk-border-strong);
+
+  --color-success: var(--sk-success);
+  --color-success-soft: var(--sk-success-soft);
+  --color-warning: var(--sk-warning);
+  --color-warning-soft: var(--sk-warning-soft);
+  --color-error: var(--sk-error);
+  --color-error-soft: var(--sk-error-soft);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  --radius-card: 0.75rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--sk-page);
+  color: var(--sk-ink);
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--sk-navy);
+  letter-spacing: -0.01em;
+}
+
+/* Visible focus for keyboard users — required for accessibility. */
+:focus-visible {
+  outline: 2px solid var(--sk-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--sk-sky);
+}
+
+/* Respect reduced-motion preferences globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
