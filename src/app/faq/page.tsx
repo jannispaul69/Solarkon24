@@ -5,7 +5,7 @@ import { shopConfig } from "@/config/shop";
 export const metadata: Metadata = {
   title: "Häufig gestellte Fragen (FAQ)",
   description:
-    "Antworten auf häufige Fragen rund um Balkonkraftwerke, Versand, Montagevermittlung, Speicher, Zahlung und Widerruf bei Solarkon.",
+    "Antworten auf häufige Fragen rund um Balkonkraftwerke, Versand, Montagevermittlung, Speicher, Zahlung und Widerruf bei Solarkon24.",
   alternates: { canonical: "/faq" },
 };
 
@@ -33,7 +33,7 @@ const faqs: FaqEntry[] = [
   {
     question: "Wer führt die Montage aus?",
     answer:
-      "Die Montage führt der jeweils vermittelte Montagepartner aus. Solarkon vermittelt Ihnen auf Wunsch einen ausgewählten Fachbetrieb aus unserem Netzwerk, unterstützt die Kommunikation und begleitet den Prozess von der ersten Anfrage bis zur Terminabstimmung. Der Montagevertrag kommt dabei grundsätzlich zwischen Ihnen und dem Montagepartner zustande.",
+      "Die Montage führt der jeweils vermittelte Montagepartner aus. Solarkon24 vermittelt Ihnen auf Wunsch einen ausgewählten Fachbetrieb aus unserem Netzwerk, unterstützt die Kommunikation und begleitet den Prozess von der ersten Anfrage bis zur Terminabstimmung. Der Montagevertrag kommt dabei grundsätzlich zwischen Ihnen und dem Montagepartner zustande.",
   },
   {
     question: "Ist ein Speicher für mich sinnvoll?",
@@ -43,7 +43,7 @@ const faqs: FaqEntry[] = [
   {
     question: "Wie funktioniert die Zahlung?",
     answer:
-      "Die Zahlung wird sicher über den Zahlungsdienstleister Stripe abgewickelt. Ihre Zahlungsdaten werden dabei nicht bei Solarkon gespeichert. Welche Zahlungsarten aktuell zur Verfügung stehen, sehen Sie im Bestellprozess an der Kasse.",
+      "Die Zahlung wird sicher über den Zahlungsdienstleister Stripe abgewickelt. Ihre Zahlungsdaten werden dabei nicht bei Solarkon24 gespeichert. Welche Zahlungsarten aktuell zur Verfügung stehen, sehen Sie im Bestellprozess an der Kasse.",
   },
   {
     question: "Kann ich meine Bestellung widerrufen?",

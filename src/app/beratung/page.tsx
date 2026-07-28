@@ -6,7 +6,7 @@ import { ConsultationForm } from "./consultation-form";
 export const metadata: Metadata = {
   title: "Beratung – persönlich und unverbindlich",
   description:
-    "Unsicher, welches Balkonkraftwerk oder Solarset passt? Die Solarkon-Beratung hilft Ihnen persönlich, verständlich und unverbindlich weiter.",
+    "Unsicher, welches Balkonkraftwerk oder Solarset passt? Die Solarkon24-Beratung hilft Ihnen persönlich, verständlich und unverbindlich weiter.",
   alternates: { canonical: "/beratung" },
 };
 

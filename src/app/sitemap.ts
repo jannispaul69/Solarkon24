@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/montage",
     "/beratung",
     "/ratgeber",
-    "/ueber-solarkon",
+    "/ueber-solarkon24",
     "/faq",
     "/kontakt",
     "/versand",

@@ -8,7 +8,7 @@ import { shopConfig } from "@/config/shop";
 export const metadata: Metadata = {
   title: "Kontakt",
   description:
-    "So erreichen Sie Solarkon: Kontaktdaten, Kontaktformular und der direkte Weg zur persönlichen Beratung oder Montageanfrage.",
+    "So erreichen Sie Solarkon24: Kontaktdaten, Kontaktformular und der direkte Weg zur persönlichen Beratung oder Montageanfrage.",
   alternates: { canonical: "/kontakt" },
 };
 

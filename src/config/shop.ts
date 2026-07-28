@@ -10,10 +10,10 @@
 
 export const shopConfig = {
   /** Shop brand. The operating company is `company` below. */
-  name: "Solarkon",
+  name: "Solarkon24",
   claim: "Ihr passendes Solarsystem – einfach gefunden.",
   brandMeaning:
-    "Der Name Solarkon ist eine Kombination aus „Solar“ und „Balkon“.",
+    "Der Name Solarkon24 ist eine Kombination aus „Solar“ und „Balkon“.",
 
   /** Operating company (Betreiber des Shops). */
   company: {
@@ -61,7 +61,7 @@ export const shopConfig = {
      * Contract model for installation referrals.
      *
      * GESCHÄFTLICHE ANNAHME — vor dem Livegang rechtlich und organisatorisch
-     * prüfen: Solarkon vermittelt einen ausgewählten Montagepartner,
+     * prüfen: Solarkon24 vermittelt einen ausgewählten Montagepartner,
      * unterstützt die Kommunikation und begleitet den Prozess. Der
      * Montagevertrag kommt grundsätzlich zwischen dem Kunden und dem
      * Montagepartner zustande, sofern später keine andere vertragliche
@@ -79,11 +79,11 @@ export const shopConfig = {
   consent: {
     partnerReferral: {
       version: "2026-07-27.1",
-      text: "Ich willige ein, dass Solarkon meine für die Montageanfrage erforderlichen Kontaktdaten und Projektinformationen an einen ausgewählten Montagepartner weitergeben darf, damit dieser die Anfrage prüfen und mich kontaktieren kann.",
+      text: "Ich willige ein, dass Solarkon24 meine für die Montageanfrage erforderlichen Kontaktdaten und Projektinformationen an einen ausgewählten Montagepartner weitergeben darf, damit dieser die Anfrage prüfen und mich kontaktieren kann.",
     },
     contact: {
       version: "2026-07-27.1",
-      text: "Ich willige ein, dass Solarkon mich zur Bearbeitung meiner Anfrage per E-Mail oder Telefon kontaktieren darf.",
+      text: "Ich willige ein, dass Solarkon24 mich zur Bearbeitung meiner Anfrage per E-Mail oder Telefon kontaktieren darf.",
     },
   },
 

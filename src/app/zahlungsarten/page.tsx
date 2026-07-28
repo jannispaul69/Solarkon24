@@ -6,7 +6,7 @@ import { shopConfig } from "@/config/shop";
 export const metadata: Metadata = {
   title: "Zahlungsarten",
   description:
-    "Sicher bezahlen bei Solarkon: Die Zahlungsabwicklung erfolgt über den Zahlungsdienstleister Stripe. Alle verfügbaren Zahlungsarten sehen Sie im Checkout.",
+    "Sicher bezahlen bei Solarkon24: Die Zahlungsabwicklung erfolgt über den Zahlungsdienstleister Stripe. Alle verfügbaren Zahlungsarten sehen Sie im Checkout.",
   alternates: { canonical: "/zahlungsarten" },
 };
 

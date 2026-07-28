@@ -5,7 +5,7 @@ import { shopConfig } from "@/config/shop";
 export const metadata: Metadata = {
   title: "Termin buchen",
   description:
-    "Buchen Sie einen persönlichen Beratungstermin bei Solarkon – per Telefon oder Video, unverbindlich und ganz nach Ihrem Zeitplan.",
+    "Buchen Sie einen persönlichen Beratungstermin bei Solarkon24 – per Telefon oder Video, unverbindlich und ganz nach Ihrem Zeitplan.",
   alternates: { canonical: "/terminbuchung" },
 };
 

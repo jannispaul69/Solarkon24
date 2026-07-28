@@ -4,7 +4,7 @@ import { ConfiguratorWizard } from "./wizard";
 export const metadata: Metadata = {
   title: "Konfigurator – Balkonkraftwerk konfigurieren",
   description:
-    "Beantworten Sie wenige Fragen zu Balkon, Dach oder Garten und erhalten Sie eine nachvollziehbare Set-Empfehlung – mit dem Solarkon-Konfigurator.",
+    "Beantworten Sie wenige Fragen zu Balkon, Dach oder Garten und erhalten Sie eine nachvollziehbare Set-Empfehlung – mit dem Solarkon24-Konfigurator.",
   alternates: { canonical: "/konfigurator" },
 };
 

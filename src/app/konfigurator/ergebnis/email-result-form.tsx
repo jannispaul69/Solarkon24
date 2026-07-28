@@ -44,7 +44,7 @@ export function EmailResultForm({ summary }: { summary: string }) {
       <label className="flex items-start gap-2 text-sm text-ink">
         <input type="checkbox" name="consent" required className="mt-1" />
         <span>
-          Ich willige ein, dass Solarkon mir das Konfigurationsergebnis per
+          Ich willige ein, dass Solarkon24 mir das Konfigurationsergebnis per
           E-Mail zusendet und mich bei Rückfragen kontaktieren darf.
         </span>
       </label>

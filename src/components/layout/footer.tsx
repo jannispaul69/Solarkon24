@@ -26,7 +26,7 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Informationen",
     links: [
-      { href: "/ueber-solarkon", label: "Über Solarkon" },
+      { href: "/ueber-solarkon24", label: "Über Solarkon24" },
       { href: "/versand", label: "Versand & Lieferung" },
       { href: "/zahlungsarten", label: "Zahlungsarten" },
       { href: "/konto", label: "Kundenkonto" },

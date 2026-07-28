@@ -63,7 +63,7 @@ export function Logo({
           />
         </svg>
       </span>
-      Solar<span className="text-primary">kon</span>
+      Solar<span className="text-primary">kon24</span>
     </Link>
   );
 }

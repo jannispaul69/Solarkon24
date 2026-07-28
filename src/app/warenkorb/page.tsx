@@ -3,7 +3,7 @@ import { CartView } from "./cart-view";
 
 export const metadata: Metadata = {
   title: "Warenkorb",
-  description: "Ihr Warenkorb bei Solarkon.",
+  description: "Ihr Warenkorb bei Solarkon24.",
   robots: { index: false },
 };
 

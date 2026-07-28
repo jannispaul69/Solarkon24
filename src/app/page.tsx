@@ -23,7 +23,7 @@ import { shopConfig } from "@/config/shop";
 export const metadata: Metadata = {
   title: `${shopConfig.name} – Balkonkraftwerke und Solar-Komplettsets`,
   description:
-    "Balkonkraftwerk online kaufen oder konfigurieren: Solarkon bietet Komplettsets für Balkon, Dach und Garage – mit Beratung und Montagevermittlung zwischen Bremen und Hamburg.",
+    "Balkonkraftwerk online kaufen oder konfigurieren: Solarkon24 bietet Komplettsets für Balkon, Dach und Garage – mit Beratung und Montagevermittlung zwischen Bremen und Hamburg.",
   alternates: { canonical: "/" },
 };
 

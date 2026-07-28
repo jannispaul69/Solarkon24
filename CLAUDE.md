@@ -1,4 +1,4 @@
-# Solarkon – Online-Shop für Balkonkraftwerke
+# Solarkon24 – Online-Shop für Balkonkraftwerke
 
 Hinweis: Eine eventuell im Elternverzeichnis vorhandene CLAUDE.md (CINE-CRAFT)
 gehört zu einem ANDEREN Projekt und gilt hier nicht. Für dieses Repository ist
@@ -6,7 +6,8 @@ ausschließlich diese Datei maßgeblich.
 
 ## Über das Projekt
 
-Solarkon (Kombination aus „Solar“ und „Balkon“) ist ein deutscher Online-Shop
+Solarkon24 (Kombination aus „Solar“ und „Balkon“) ist ein deutscher Online-Shop
+der HeatConcept Solutions GmbH
 für Balkonkraftwerke und kleinere Photovoltaik-Komplettsysteme mit vier
 Geschäftsbereichen: Produktverkauf, Komplettset-Konfigurator, Vermittlung
 ausgewählter Montagepartner (Bremen ↔ Hamburg) sowie Beratung/Lead-Generierung.
@@ -22,14 +23,16 @@ ausgewählter Montagepartner (Bremen ↔ Hamburg) sowie Beratung/Lead-Generierun
 
 ## Marke & Sprache
 
-- Markenname immer **Solarkon** (nicht SOLARKON, nicht Solar-Kon).
+- Markenname immer **Solarkon24** (nicht SOLARKON, nicht Solar-Kon).
 - Alle Website-Texte deutsch, Sie-Anrede, Sentence case in Überschriften.
 - Code, Kommentare, Variablennamen englisch.
 - Preise: deutsche Formatierung über `formatPrice()` aus `src/lib/format.ts` (z. B. 1.249,00 €).
-- Farbwelt Blau/Hellblau: Token-Utilities `bg-primary`, `text-navy`, `bg-sky`,
-  `bg-sky-soft`, `text-ink`, `text-muted`, `border-line`, `bg-page`.
-  Grün nur für Erfolgsmeldungen (`text-success`), Rot nur für Fehler (`text-error`).
-  `--sk-accent` (#38bdf8) ist rein dekorativ – nie als Textfarbe auf hellem Grund.
+- Farbwelt nach dem HeatConcept-Logo (Rot/Anthrazit): Token-Utilities
+  `bg-primary` (#be1622), `text-heading` (#2f363c), `bg-tint`, `bg-tint-soft`,
+  `text-ink`, `text-muted`, `border-line`, `bg-page`. KEINE Blau-Tokens mehr.
+  Grün nur für Erfolgsmeldungen (`text-success`), `text-error` ist dunkler als
+  das Markenrot und wird nie allein durch Farbe kommuniziert.
+  `--sk-accent` (#f5851f) ist rein dekorativ – nie als Textfarbe auf hellem Grund.
 
 ## Architektur-Grundsätze
 

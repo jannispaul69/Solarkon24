@@ -1,7 +1,7 @@
 import type { ShippingClassId } from "@/types/catalog";
 
 /**
- * Shipping configuration for Solarkon.
+ * Shipping configuration for Solarkon24.
  *
  * All amounts are Euro cents and DEMO values — they must be reviewed and
  * maintained via the admin area before go-live. The calculation logic in

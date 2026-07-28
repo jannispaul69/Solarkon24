@@ -6,7 +6,7 @@ import { InstallationRequestForm } from "./request-form";
 export const metadata: Metadata = {
   title: "Montagepartner für Balkonkraftwerke in Bremen und bis Hamburg",
   description:
-    "Balkonkraftwerk-Montage zwischen Bremen und Hamburg: Solarkon vermittelt Ihnen einen ausgewählten Montagepartner und begleitet auf Wunsch den gesamten Prozess.",
+    "Balkonkraftwerk-Montage zwischen Bremen und Hamburg: Solarkon24 vermittelt Ihnen einen ausgewählten Montagepartner und begleitet auf Wunsch den gesamten Prozess.",
   alternates: { canonical: "/montage" },
 };
 

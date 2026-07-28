@@ -20,7 +20,7 @@ import { EmailResultForm } from "./email-result-form";
 
 export const metadata: Metadata = {
   title: "Ihr Konfigurationsergebnis",
-  description: "Ihre persönliche Set-Empfehlung aus dem Solarkon-Konfigurator.",
+  description: "Ihre persönliche Set-Empfehlung aus dem Solarkon24-Konfigurator.",
   robots: { index: false },
 };
 

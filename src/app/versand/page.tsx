@@ -8,7 +8,7 @@ import { shopConfig } from "@/config/shop";
 export const metadata: Metadata = {
   title: "Versand und Lieferung",
   description:
-    "Alles zu Versand und Lieferung bei Solarkon: produktspezifische Versandzeiten, Versandklassen und Kosten, Speditionsversand mit Terminabsprache und Teillieferungen.",
+    "Alles zu Versand und Lieferung bei Solarkon24: produktspezifische Versandzeiten, Versandklassen und Kosten, Speditionsversand mit Terminabsprache und Teillieferungen.",
   alternates: { canonical: "/versand" },
 };
 

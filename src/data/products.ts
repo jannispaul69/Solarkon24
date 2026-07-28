@@ -95,9 +95,9 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "wr-2000-hybrid", "ha-balkon-uni", "ha-flachdach"],
     recommendedAccessories: ["ha-balkon-uni", "kb-verlaengerung-5m", "mg-steckdose"],
-    seoTitle: "Trina Solar Vertex S+ 445 W Solarmodul kaufen | Solarkon",
+    seoTitle: "Trina Solar Vertex S+ 445 W Solarmodul kaufen | Solarkon24",
     seoDescription:
-      "Trina Solar Vertex S+ mit 445 Wp im Glas-Glas-Aufbau – kompakt für Balkon und Flachdach. Versandfertig in 1–3 Werktagen bei Solarkon.",
+      "Trina Solar Vertex S+ mit 445 Wp im Glas-Glas-Aufbau – kompakt für Balkon und Flachdach. Versandfertig in 1–3 Werktagen bei Solarkon24.",
     active: true,
     bestseller: true,
     isNew: false,
@@ -154,9 +154,9 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "wr-2000-hybrid", "ha-flachdach"],
     recommendedAccessories: ["ha-flachdach", "kb-verlaengerung-5m"],
-    seoTitle: "JA Solar 460 W bifazial Glas-Glas Solarmodul | Solarkon",
+    seoTitle: "JA Solar 460 W bifazial Glas-Glas Solarmodul | Solarkon24",
     seoDescription:
-      "Bifaziales JA-Solar-Modul mit 460 Wp für Flachdach und Aufständerung. Jetzt bei Solarkon bestellen.",
+      "Bifaziales JA-Solar-Modul mit 460 Wp für Flachdach und Aufständerung. Jetzt bei Solarkon24 bestellen.",
     active: true,
     bestseller: false,
     isNew: true,
@@ -211,7 +211,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "ha-balkon-uni"],
     recommendedAccessories: ["ha-balkon-uni", "kb-verlaengerung-5m"],
-    seoTitle: "Sunman eArc 375 W Leichtmodul für Balkone | Solarkon",
+    seoTitle: "Sunman eArc 375 W Leichtmodul für Balkone | Solarkon24",
     seoDescription:
       "Rahmenloses Leichtmodul mit 375 Wp und nur ca. 8 kg – ideal für Balkongeländer mit geringer Traglast.",
     active: true,
@@ -269,7 +269,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "ef-delta2", "ha-balkon-uni", "ha-flachdach"],
     recommendedAccessories: ["wr-800", "ha-balkon-uni"],
-    seoTitle: "EcoFlow 400 W Solarmodul kaufen | Solarkon",
+    seoTitle: "EcoFlow 400 W Solarmodul kaufen | Solarkon24",
     seoDescription:
       "Starres EcoFlow-Solarmodul mit 400 Wp, abgestimmt auf PowerStream und DELTA-Powerstations.",
     active: true,
@@ -331,7 +331,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["sm-410", "sm-440-bifazial", "sm-215-flex", "ef-modul-400", "ef-delta2"],
     recommendedAccessories: ["kb-verlaengerung-5m", "ef-smartplug", "mg-steckdose"],
-    seoTitle: "EcoFlow PowerStream 800 W Mikrowechselrichter | Solarkon",
+    seoTitle: "EcoFlow PowerStream 800 W Mikrowechselrichter | Solarkon24",
     seoDescription:
       "EcoFlow PowerStream mit 800 W, zwei MPPT-Eingängen und App-Steuerung – der Mikrowechselrichter für Balkonkraftwerke.",
     active: true,
@@ -390,7 +390,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["sm-410", "sm-440-bifazial", "ha-flachdach"],
     recommendedAccessories: ["mg-steckdose", "ha-flachdach"],
-    seoTitle: "Hoymiles HMS-2000-4T Mikrowechselrichter | Solarkon",
+    seoTitle: "Hoymiles HMS-2000-4T Mikrowechselrichter | Solarkon24",
     seoDescription:
       "Hoymiles HMS-2000-4T mit 2.000 W und vier MPPT-Eingängen für Garagen- und Dachanlagen.",
     active: true,
@@ -458,7 +458,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["sm-410", "sm-440-bifazial", "anker-bp1600", "anker-smartmeter"],
     recommendedAccessories: ["anker-bp1600", "anker-smartmeter"],
-    seoTitle: "Anker SOLIX Solarbank 2 Pro Speicher kaufen | Solarkon",
+    seoTitle: "Anker SOLIX Solarbank 2 Pro Speicher kaufen | Solarkon24",
     seoDescription:
       "Anker SOLIX Solarbank 2 Pro mit 1,6 kWh und integriertem Wechselrichter – Speicher für Ihr Balkonkraftwerk.",
     active: true,
@@ -515,7 +515,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["sp-2"],
     recommendedAccessories: ["sp-2"],
-    seoTitle: "Anker SOLIX BP1600 Erweiterungsakku | Solarkon",
+    seoTitle: "Anker SOLIX BP1600 Erweiterungsakku | Solarkon24",
     seoDescription:
       "Erweiterungsakku mit 1,6 kWh für die Anker SOLIX Solarbank – stapelbar und einfach nachrüstbar.",
     active: true,
@@ -573,7 +573,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "ef-modul-400"],
     recommendedAccessories: ["wr-800", "ef-smartplug"],
-    seoTitle: "EcoFlow DELTA 2 Powerstation 1.024 Wh | Solarkon",
+    seoTitle: "EcoFlow DELTA 2 Powerstation 1.024 Wh | Solarkon24",
     seoDescription:
       "EcoFlow DELTA 2 mit 1.024 Wh – Speicher für das Balkonkraftwerk und mobile Stromversorgung in einem.",
     active: true,
@@ -633,7 +633,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-2000-hybrid", "wr-800"],
     recommendedAccessories: ["wr-800"],
-    seoTitle: "EcoFlow DELTA 2 Max Powerstation 2.048 Wh | Solarkon",
+    seoTitle: "EcoFlow DELTA 2 Max Powerstation 2.048 Wh | Solarkon24",
     seoDescription:
       "EcoFlow DELTA 2 Max mit 2.048 Wh für größere Solaranlagen und als Notstromreserve. Sperrgutversand.",
     active: true,
@@ -647,8 +647,8 @@ export const products: Product[] = [
   {
     id: "ha-balkon-uni",
     slug: "balkonhalterung-universal",
-    name: "Solarkon Balkonhalterung Universal",
-    brand: "Solarkon",
+    name: "Solarkon24 Balkonhalterung Universal",
+    brand: "Solarkon24",
     sku: "SK-HA-BU",
     categorySlug: "halterungen",
     shortDescription:
@@ -696,7 +696,7 @@ export const products: Product[] = [
     ],
     compatibleWith: ["sm-410", "sm-215-flex", "ef-modul-400"],
     recommendedAccessories: ["kb-verlaengerung-5m"],
-    seoTitle: "Balkonhalterung Universal für Solarmodule | Solarkon",
+    seoTitle: "Balkonhalterung Universal für Solarmodule | Solarkon24",
     seoDescription:
       "Universelle Balkonhalterung für Solarmodule – Varianten für runde, eckige und Gitterstab-Geländer.",
     active: true,
@@ -708,8 +708,8 @@ export const products: Product[] = [
   {
     id: "ha-flachdach",
     slug: "flachdach-aufstaenderung-20-grad",
-    name: "Solarkon Flachdach-Aufständerung 20°",
-    brand: "Solarkon",
+    name: "Solarkon24 Flachdach-Aufständerung 20°",
+    brand: "Solarkon24",
     sku: "SK-HA-FD20",
     categorySlug: "halterungen",
     shortDescription:
@@ -753,7 +753,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["sm-410", "sm-440-bifazial", "ef-modul-400"],
     recommendedAccessories: ["kb-verlaengerung-5m"],
-    seoTitle: "Flachdach-Aufständerung 20° für Solarmodule | Solarkon",
+    seoTitle: "Flachdach-Aufständerung 20° für Solarmodule | Solarkon24",
     seoDescription:
       "Aufständerung für Flachdach, Garage und Terrasse – 20° Neigung, ohne Dachdurchdringung.",
     active: true,
@@ -814,7 +814,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "wr-2000-hybrid", "sp-2"],
     recommendedAccessories: [],
-    seoTitle: "Shelly Pro 3EM Energiezähler kaufen | Solarkon",
+    seoTitle: "Shelly Pro 3EM Energiezähler kaufen | Solarkon24",
     seoDescription:
       "Dreiphasiger Shelly-Energiezähler für den Zählerschrank – Erzeugung und Verbrauch in Echtzeit im Blick.",
     active: true,
@@ -871,9 +871,9 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["sp-2", "anker-bp1600"],
     recommendedAccessories: ["sp-2"],
-    seoTitle: "Anker SOLIX Smart Meter kaufen | Solarkon",
+    seoTitle: "Anker SOLIX Smart Meter kaufen | Solarkon24",
     seoDescription:
-      "Anker SOLIX Smart Meter für bedarfsgerechte Einspeisung der Solarbank. Jetzt bei Solarkon.",
+      "Anker SOLIX Smart Meter für bedarfsgerechte Einspeisung der Solarbank. Jetzt bei Solarkon24.",
     active: true,
     bestseller: false,
     isNew: false,
@@ -929,7 +929,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "ef-delta2"],
     recommendedAccessories: ["wr-800"],
-    seoTitle: "EcoFlow Smart Plug kaufen | Solarkon",
+    seoTitle: "EcoFlow Smart Plug kaufen | Solarkon24",
     seoDescription:
       "EcoFlow Smart Plug zur Verbrauchsmessung und bedarfsgerechten Einspeisung mit dem PowerStream.",
     active: true,
@@ -944,7 +944,7 @@ export const products: Product[] = [
     id: "kb-verlaengerung-5m",
     slug: "anschlusskabel-5m-betteri",
     name: "Anschlusskabel 5 m (Betteri auf Schuko)",
-    brand: "Solarkon",
+    brand: "Solarkon24",
     sku: "SK-KB-5",
     categorySlug: "kabel-zubehoer",
     shortDescription:
@@ -984,7 +984,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["wr-800", "wr-2000-hybrid"],
     recommendedAccessories: [],
-    seoTitle: "Anschlusskabel 5 m Betteri auf Schuko | Solarkon",
+    seoTitle: "Anschlusskabel 5 m Betteri auf Schuko | Solarkon24",
     seoDescription:
       "Wetterfestes 5-m-Anschlusskabel für Balkonkraftwerke mit Betteri-Anschluss.",
     active: true,
@@ -999,7 +999,7 @@ export const products: Product[] = [
     id: "set-balkon-800",
     slug: "balkonkraftwerk-set-800-ecoflow",
     name: "Balkonkraftwerk-Set 800 W mit EcoFlow PowerStream",
-    brand: "Solarkon Set",
+    brand: "Solarkon24 Set",
     sku: "SK-SET-B800",
     categorySlug: "komplettsets",
     shortDescription:
@@ -1063,7 +1063,7 @@ export const products: Product[] = [
     ],
     compatibleWith: ["ef-delta2", "ef-smartplug", "mg-steckdose"],
     recommendedAccessories: ["ef-delta2", "ef-smartplug"],
-    seoTitle: "Balkonkraftwerk-Set 800 W mit EcoFlow PowerStream | Solarkon",
+    seoTitle: "Balkonkraftwerk-Set 800 W mit EcoFlow PowerStream | Solarkon24",
     seoDescription:
       "Balkonkraftwerk online kaufen: Komplettset mit zwei 445-Wp-Modulen, EcoFlow PowerStream 800 W und Geländerhalterung.",
     active: true,
@@ -1091,7 +1091,7 @@ export const products: Product[] = [
     id: "set-balkon-speicher",
     slug: "balkonkraftwerk-set-mit-speicher-anker-solix",
     name: "Balkonkraftwerk-Set mit Speicher (Anker SOLIX)",
-    brand: "Solarkon Set",
+    brand: "Solarkon24 Set",
     sku: "SK-SET-BSP",
     categorySlug: "komplettsets",
     shortDescription:
@@ -1150,7 +1150,7 @@ export const products: Product[] = [
     ],
     compatibleWith: ["anker-bp1600", "anker-smartmeter"],
     recommendedAccessories: ["anker-bp1600", "anker-smartmeter"],
-    seoTitle: "Balkonkraftwerk-Set mit Speicher – Anker SOLIX | Solarkon",
+    seoTitle: "Balkonkraftwerk-Set mit Speicher – Anker SOLIX | Solarkon24",
     seoDescription:
       "Balkonkraftwerk mit Speicher: zwei 445-Wp-Module und Anker SOLIX Solarbank 2 Pro mit 1,6 kWh.",
     active: true,
@@ -1178,7 +1178,7 @@ export const products: Product[] = [
     id: "set-flachdach-1600",
     slug: "flachdach-set-1780",
     name: "Flachdach-Set 1.780 Wp",
-    brand: "Solarkon Set",
+    brand: "Solarkon24 Set",
     sku: "SK-SET-FD1780",
     categorySlug: "komplettsets",
     shortDescription:
@@ -1228,7 +1228,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["ef-delta2", "sp-5", "mg-steckdose"],
     recommendedAccessories: ["ef-delta2", "mg-steckdose"],
-    seoTitle: "Flachdach-Solarset 1.780 Wp für Garage und Terrasse | Solarkon",
+    seoTitle: "Flachdach-Solarset 1.780 Wp für Garage und Terrasse | Solarkon24",
     seoDescription:
       "Komplettset für Flachdach, Terrasse und Garten mit vier Modulen und Aufständerung. Speditionsversand nach Terminabsprache.",
     active: true,
@@ -1256,7 +1256,7 @@ export const products: Product[] = [
     id: "set-garage-2000",
     slug: "garagen-set-1840-mit-speicher",
     name: "Garagen-Set 1.840 Wp mit Speicher",
-    brand: "Solarkon Set",
+    brand: "Solarkon24 Set",
     sku: "SK-SET-G1840",
     categorySlug: "komplettsets",
     shortDescription:
@@ -1308,7 +1308,7 @@ export const products: Product[] = [
     variants: null,
     compatibleWith: ["mg-steckdose"],
     recommendedAccessories: ["mg-steckdose"],
-    seoTitle: "Garagen-Solarset 1.840 Wp mit Speicher | Solarkon",
+    seoTitle: "Garagen-Solarset 1.840 Wp mit Speicher | Solarkon24",
     seoDescription:
       "Komplettset mit Hoymiles-Wechselrichter und EcoFlow-Speicher für Garage und Flachdach. Speditionsversand nach Terminabsprache.",
     active: true,

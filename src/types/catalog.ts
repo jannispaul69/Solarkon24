@@ -1,5 +1,5 @@
 /**
- * Domain types for the Solarkon catalog.
+ * Domain types for the Solarkon24 catalog.
  *
  * These mirror the relational schema in supabase/migrations. For the MVP the
  * catalog is served from typed demo data (src/data) through src/lib/catalog.ts;

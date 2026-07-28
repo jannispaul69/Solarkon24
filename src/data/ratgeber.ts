@@ -47,7 +47,7 @@ export const ratgeberArticles: RatgeberArticle[] = [
       {
         heading: "Unser Tipp",
         paragraphs: [
-          "Nutzen Sie den Solarkon-Konfigurator: Er fragt genau diese Punkte ab und schlägt Ihnen passende Sets mit nachvollziehbarer Begründung vor.",
+          "Nutzen Sie den Solarkon24-Konfigurator: Er fragt genau diese Punkte ab und schlägt Ihnen passende Sets mit nachvollziehbarer Begründung vor.",
         ],
       },
     ],
@@ -153,7 +153,7 @@ export const ratgeberArticles: RatgeberArticle[] = [
       {
         heading: "Fotos helfen",
         paragraphs: [
-          "Wenn Sie eine Montage über Solarkon anfragen, laden Sie am besten Fotos vom Montageort, vom Geländer und von der Steckdose hoch. So kann der Montagepartner Ihre Situation realistisch einschätzen.",
+          "Wenn Sie eine Montage über Solarkon24 anfragen, laden Sie am besten Fotos vom Montageort, vom Geländer und von der Steckdose hoch. So kann der Montagepartner Ihre Situation realistisch einschätzen.",
         ],
       },
     ],
@@ -170,7 +170,7 @@ export const ratgeberArticles: RatgeberArticle[] = [
       {
         heading: null,
         paragraphs: [
-          "Solarmodule sind groß und empfindlich – deshalb unterscheidet sich der Versand je nach Produkt. Bei Solarkon sehen Sie die Versandart und die voraussichtliche Versandzeit direkt an jedem Produkt.",
+          "Solarmodule sind groß und empfindlich – deshalb unterscheidet sich der Versand je nach Produkt. Bei Solarkon24 sehen Sie die Versandart und die voraussichtliche Versandzeit direkt an jedem Produkt.",
         ],
       },
       {

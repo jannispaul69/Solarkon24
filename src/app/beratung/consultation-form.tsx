@@ -91,7 +91,7 @@ export function ConsultationForm({
       <label className="flex items-start gap-2.5 text-sm text-ink">
         <input type="checkbox" name="consent" required className="mt-1" />
         <span>
-          Ich willige ein, dass Solarkon mich zur Bearbeitung meiner Anfrage
+          Ich willige ein, dass Solarkon24 mich zur Bearbeitung meiner Anfrage
           per E-Mail oder Telefon kontaktieren darf. *
         </span>
       </label>
