@@ -17,7 +17,7 @@ export default function AdminProduktePage() {
       </p>
       <div className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
         <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-line bg-sky-soft text-navy">
+          <thead className="border-b border-line bg-tint-soft text-heading">
             <tr>
               <th scope="col" className="px-4 py-3 font-medium">Artikelnummer</th>
               <th scope="col" className="px-4 py-3 font-medium">Name</th>
@@ -32,7 +32,7 @@ export default function AdminProduktePage() {
             {products.map((p) => (
               <tr key={p.id}>
                 <td className="px-4 py-3 text-muted">{p.sku}</td>
-                <td className="px-4 py-3 font-medium text-navy">{p.name}</td>
+                <td className="px-4 py-3 font-medium text-heading">{p.name}</td>
                 <td className="px-4 py-3 text-muted">
                   {getCategory(p.categorySlug)?.name}
                 </td>

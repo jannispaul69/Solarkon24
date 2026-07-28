@@ -43,7 +43,7 @@ export default async function MontagePage({
           Anfrage über die Abstimmung mit dem Montagepartner bis zur
           Terminorganisation.
         </p>
-        <p className="mt-4 rounded-lg bg-sky-soft px-4 py-3 text-sm text-navy">
+        <p className="mt-4 rounded-lg bg-tint-soft px-4 py-3 text-sm text-heading">
           Die Durchführung der Montage, die technische Prüfung vor Ort und das
           konkrete Angebot erfolgen durch den jeweils vermittelten
           Montagepartner. Die Verfügbarkeit ist abhängig von Region,
@@ -64,7 +64,7 @@ export default async function MontagePage({
                 <li key={step} className="flex gap-3 text-sm text-ink">
                   <span
                     aria-hidden
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky text-xs font-semibold text-primary"
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tint text-xs font-semibold text-primary"
                   >
                     {i + 1}
                   </span>

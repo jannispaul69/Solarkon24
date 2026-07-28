@@ -49,7 +49,7 @@ export default async function AdminDashboardPage() {
             <Card className="h-full transition-colors hover:border-primary">
               <CardBody className="p-4">
                 <p className="text-sm text-muted">{s.label}</p>
-                <p className="mt-1 text-2xl font-semibold text-navy">{s.value}</p>
+                <p className="mt-1 text-2xl font-semibold text-heading">{s.value}</p>
               </CardBody>
             </Card>
           </Link>
@@ -67,7 +67,7 @@ export default async function AdminDashboardPage() {
                 <li key={r.id}>
                   <Link
                     href={`/admin/montageanfragen/${r.id}`}
-                    className="flex items-center justify-between gap-4 px-4 py-3 text-sm hover:bg-sky-soft"
+                    className="flex items-center justify-between gap-4 px-4 py-3 text-sm hover:bg-tint-soft"
                   >
                     <span>
                       {r.first_name} {r.last_name} · {r.plz} {r.city}

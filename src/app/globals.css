@@ -1,51 +1,54 @@
 @import "tailwindcss";
 
 /*
- * Solarkon design tokens.
+ * Design tokens — abgeleitet aus dem HeatConcept-Logo (Flammen-Rot,
+ * Anthrazit, Orange-Akzent der Platinen-Grafik).
  *
- * All brand colors live here as CSS variables and are mapped into the
- * Tailwind theme below. Components must use the token utilities
- * (bg-primary, text-navy, …) instead of hard-coded hex values.
+ * Alle Markenfarben stehen ausschließlich hier und werden unten in das
+ * Tailwind-Theme gemappt. Komponenten verwenden die Token-Utilities
+ * (bg-primary, text-heading, bg-tint, …) statt fester Hex-Werte.
  *
- * Contrast notes (against white / page background):
- *  - primary  #1463d6  → 5.5:1  (AA for normal text, usable as text + button bg)
- *  - navy     #0b2a4a  → 13.9:1 (headings)
- *  - ink      #33404f  → 10.0:1 (body text)
- *  - muted    #52657a  → 5.9:1  (secondary text, AA)
- *  - accent   #38bdf8  → 2.1:1  → decorative only, never text on light bg
+ * Kontraste gegen Weiß (geprüft):
+ *  - primary  #be1622  →  6,3:1  (AA für Fließtext, als Button-Fläche geeignet)
+ *  - heading  #2f363c  → 12,3:1
+ *  - ink      #3d4348  → 10,2:1
+ *  - muted    #6b7178  →  4,9:1  (AA)
+ *  - accent   #f5851f  →  2,4:1  → nur dekorativ, nie als Text auf Hell
  */
 
 :root {
-  --sk-primary: #1463d6;
-  --sk-primary-hover: #104fae;
-  --sk-primary-active: #0d4293;
-  --sk-navy: #0b2a4a;
-  --sk-sky: #dceeff;
-  --sk-sky-soft: #eef6ff;
-  --sk-accent: #38bdf8;
-  --sk-page: #f7fafd;
+  --sk-primary: #be1622;
+  --sk-primary-hover: #9e1119;
+  --sk-primary-active: #820d14;
+  --sk-heading: #2f363c;
+  --sk-tint: #fbe3e5;
+  --sk-tint-soft: #fdf4f5;
+  --sk-accent: #f5851f;
+  --sk-page: #faf9f8;
   --sk-white: #ffffff;
 
-  --sk-ink: #33404f;
-  --sk-muted: #52657a;
-  --sk-border: #dbe4ee;
-  --sk-border-strong: #b9c8d8;
+  --sk-ink: #3d4348;
+  --sk-muted: #6b7178;
+  --sk-border: #e5e1df;
+  --sk-border-strong: #c6c1be;
 
   --sk-success: #15803d;
   --sk-success-soft: #ecfdf3;
   --sk-warning: #b45309;
   --sk-warning-soft: #fff7ed;
-  --sk-error: #b91c1c;
-  --sk-error-soft: #fef2f2;
+  /* Fehlerrot bewusst dunkler als das Markenrot; Fehler werden zusätzlich
+     durch Symbol und Hintergrund gekennzeichnet, nie durch Farbe allein. */
+  --sk-error: #8f1013;
+  --sk-error-soft: #fdeceb;
 }
 
 @theme inline {
   --color-primary: var(--sk-primary);
   --color-primary-hover: var(--sk-primary-hover);
   --color-primary-active: var(--sk-primary-active);
-  --color-navy: var(--sk-navy);
-  --color-sky: var(--sk-sky);
-  --color-sky-soft: var(--sk-sky-soft);
+  --color-heading: var(--sk-heading);
+  --color-tint: var(--sk-tint);
+  --color-tint-soft: var(--sk-tint-soft);
   --color-accent: var(--sk-accent);
   --color-page: var(--sk-page);
 
@@ -79,7 +82,7 @@ h1,
 h2,
 h3,
 h4 {
-  color: var(--sk-navy);
+  color: var(--sk-heading);
   letter-spacing: -0.01em;
 }
 
@@ -91,7 +94,7 @@ h4 {
 }
 
 ::selection {
-  background: var(--sk-sky);
+  background: var(--sk-tint);
 }
 
 /* Respect reduced-motion preferences globally. */

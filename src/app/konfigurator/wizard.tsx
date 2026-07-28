@@ -79,7 +79,7 @@ export function ConfiguratorWizard({ presetPlacement }: { presetPlacement?: stri
   return (
     <div className="mx-auto max-w-2xl">
       {/* Progress */}
-      <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-sky">
+      <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-tint">
         <div
           className="h-full rounded-full bg-primary transition-all"
           style={{ width: `${Math.max(progress, 4)}%` }}
@@ -166,11 +166,11 @@ function OptionList({
           className={cn(
             "rounded-card border bg-white p-4 text-left transition-colors",
             selected === option.value
-              ? "border-primary bg-sky-soft"
+              ? "border-primary bg-tint-soft"
               : "border-line hover:border-primary",
           )}
         >
-          <span className="block font-medium text-navy">{option.label}</span>
+          <span className="block font-medium text-heading">{option.label}</span>
           {option.hint && (
             <span className="mt-1 block text-sm text-muted">{option.hint}</span>
           )}

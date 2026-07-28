@@ -35,7 +35,7 @@ export default function AdminLayout({
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block rounded-md px-3 py-2 text-sm text-ink hover:bg-sky-soft hover:text-primary"
+                  className="block rounded-md px-3 py-2 text-sm text-ink hover:bg-tint-soft hover:text-primary"
                 >
                   {item.label}
                 </Link>

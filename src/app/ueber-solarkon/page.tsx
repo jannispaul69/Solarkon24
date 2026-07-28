@@ -80,7 +80,7 @@ export default function UeberSolarkonPage() {
             <Card key={title}>
               <CardBody className="p-4 sm:p-5">
                 <Icon size={22} aria-hidden className="text-primary" />
-                <h3 className="mt-2 font-semibold text-navy">{title}</h3>
+                <h3 className="mt-2 font-semibold text-heading">{title}</h3>
                 <p className="mt-1 text-sm text-muted">{text}</p>
                 <a
                   href={href}
@@ -94,7 +94,7 @@ export default function UeberSolarkonPage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-2xl bg-sky-soft px-6 py-8 text-center sm:px-10">
+      <section className="mt-12 rounded-2xl bg-tint-soft px-6 py-8 text-center sm:px-10">
         <h2 className="text-2xl font-semibold">
           Finden Sie Ihr passendes Solarsystem
         </h2>

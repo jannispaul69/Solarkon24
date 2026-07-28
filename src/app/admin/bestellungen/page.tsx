@@ -26,7 +26,7 @@ export default async function AdminBestellungenPage() {
       ) : (
         <div className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-line bg-sky-soft text-navy">
+            <thead className="border-b border-line bg-tint-soft text-heading">
               <tr>
                 <th scope="col" className="px-4 py-3 font-medium">Bestellnummer</th>
                 <th scope="col" className="px-4 py-3 font-medium">Datum</th>
@@ -39,7 +39,7 @@ export default async function AdminBestellungenPage() {
             <tbody className="divide-y divide-line">
               {orders.map((o) => (
                 <tr key={o.id}>
-                  <td className="px-4 py-3 font-medium text-navy">{o.order_number}</td>
+                  <td className="px-4 py-3 font-medium text-heading">{o.order_number}</td>
                   <td className="px-4 py-3 text-muted">{formatDateTime(o.created_at)}</td>
                   <td className="px-4 py-3 text-muted">
                     {o.items.map((i) => `${i.quantity}× ${i.name}`).join(", ")}

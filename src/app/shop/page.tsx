@@ -47,7 +47,7 @@ export default async function ShopPage({
           <Link
             key={c.slug}
             href={`/shop/kategorie/${c.slug}`}
-            className="rounded-full border border-line-strong bg-white px-4 py-1.5 text-sm text-navy hover:border-primary hover:text-primary"
+            className="rounded-full border border-line-strong bg-white px-4 py-1.5 text-sm text-heading hover:border-primary hover:text-primary"
           >
             {c.name}
           </Link>
@@ -56,7 +56,7 @@ export default async function ShopPage({
 
       {products.length === 0 ? (
         <div className="mt-12 rounded-card border border-line bg-white p-8 text-center">
-          <p className="text-lg font-medium text-navy">
+          <p className="text-lg font-medium text-heading">
             Zu Ihrer Suche wurden keine Produkte gefunden.
           </p>
           <p className="mt-2 text-muted">

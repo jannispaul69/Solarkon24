@@ -27,7 +27,7 @@ export default function KontaktPage() {
 
           <Card className="mt-8">
             <CardBody>
-              <h2 className="font-semibold text-navy">So erreichen Sie uns</h2>
+              <h2 className="font-semibold text-heading">So erreichen Sie uns</h2>
               <ul className="mt-4 space-y-3 text-sm text-ink">
                 <li className="flex items-start gap-2.5">
                   <MapPin size={18} aria-hidden className="mt-0.5 shrink-0 text-primary" />
@@ -52,7 +52,7 @@ export default function KontaktPage() {
           <div className="mt-6 space-y-4">
             <Card>
               <CardBody className="p-4 sm:p-5">
-                <h2 className="font-semibold text-navy">
+                <h2 className="font-semibold text-heading">
                   Beratung zu Produkten und Sets
                 </h2>
                 <p className="mt-1 text-sm text-muted">
@@ -69,7 +69,7 @@ export default function KontaktPage() {
             </Card>
             <Card>
               <CardBody className="p-4 sm:p-5">
-                <h2 className="font-semibold text-navy">Montage anfragen</h2>
+                <h2 className="font-semibold text-heading">Montage anfragen</h2>
                 <p className="mt-1 text-sm text-muted">
                   Sie wünschen die Montage durch einen Fachbetrieb? Stellen Sie
                   eine Montageanfrage – wir vermitteln einen ausgewählten

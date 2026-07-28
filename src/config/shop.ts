@@ -1,5 +1,5 @@
 /**
- * Central, typed shop configuration for Solarkon.
+ * Central, typed shop configuration.
  *
  * All brand, company and business data that may change lives here.
  * Do NOT scatter these values across components — always import from this file.
@@ -9,22 +9,39 @@
  */
 
 export const shopConfig = {
-  /** Brand */
+  /** Shop brand. The operating company is `company` below. */
   name: "Solarkon",
   claim: "Ihr passendes Solarsystem – einfach gefunden.",
   brandMeaning:
     "Der Name Solarkon ist eine Kombination aus „Solar“ und „Balkon“.",
 
-  /** Company data — placeholders until real data is available */
+  /** Operating company (Betreiber des Shops). */
   company: {
-    legalName: "[UNTERNEHMENSNAME]",
-    domain: "[DOMAIN]",
-    address: "[ADRESSE]",
-    email: "[E-MAIL]",
-    phone: "[TELEFON]",
+    legalName: "HeatConcept Solutions GmbH",
+    street: "Hanns-Hoerbiger-Straße 11",
+    postalCode: "29664",
+    city: "Walsrode",
+    /** Single-line address for compact display. */
+    address: "Hanns-Hoerbiger-Straße 11, 29664 Walsrode",
+    domain: "heatconcept-solutions.de",
+    email: "info@heatconcept-solutions.de",
+    phone: "0173 7136673",
+    /**
+     * OFFEN: Für das Impressum ist zusätzlich das Registergericht
+     * erforderlich (§ 5 Abs. 1 Nr. 4 DDG). Bitte ergänzen.
+     */
+    commercialRegister: "HRB 213597",
+    registerCourt: "[REGISTERGERICHT]",
+    /**
+     * OFFEN: Umsatzsteuer-Identifikationsnummer (Format DE…).
+     * Die vom Auftraggeber gelieferte Nummer 41 201 064 10 ist eine
+     * persönliche Steuer-Identifikationsnummer und wird bewusst NICHT
+     * veröffentlicht — sie gehört nicht ins Impressum.
+     */
     vatId: "[UMSATZSTEUER_ID]",
-    commercialRegister: "[HANDELSREGISTER]",
-    management: "[GESCHÄFTSFÜHRUNG]",
+    management: "Patrik Lampa",
+    /** Verantwortlich i. S. d. § 18 Abs. 2 MStV (löst § 55 Abs. 2 RStV ab). */
+    contentResponsible: "Patrik Lampa",
   },
 
   /** Base URL used for canonical URLs, sitemap and structured data. */

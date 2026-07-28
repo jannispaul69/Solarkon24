@@ -100,7 +100,7 @@ export default function FaqPage() {
         {faqs.map((faq) => (
           <li key={faq.question}>
             <details className="group rounded-card border border-line bg-white">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium text-navy [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium text-heading [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <span
                   aria-hidden
@@ -115,7 +115,7 @@ export default function FaqPage() {
         ))}
       </ul>
 
-      <div className="mt-12 rounded-card border border-line bg-sky-soft p-6 sm:p-8">
+      <div className="mt-12 rounded-card border border-line bg-tint-soft p-6 sm:p-8">
         <h2 className="text-xl font-semibold">Noch Fragen offen?</h2>
         <p className="mt-2 text-muted">
           Wir von {shopConfig.name} beraten Sie gerne persönlich und

@@ -101,7 +101,7 @@ export default async function ErgebnisPage({
       {recommendation && recommendation.openPoints.length > 0 && (
         <Card className="mt-6">
           <CardBody>
-            <h2 className="font-semibold text-navy">
+            <h2 className="font-semibold text-heading">
               Bitte vor der Bestellung prüfen
             </h2>
             <ul className="mt-3 list-inside list-disc space-y-1.5 text-sm text-ink">
@@ -117,7 +117,7 @@ export default async function ErgebnisPage({
       {storageRecommendation.recommended && (
         <Card className="mt-6">
           <CardBody>
-            <h2 className="font-semibold text-navy">Speicher-Empfehlung</h2>
+            <h2 className="font-semibold text-heading">Speicher-Empfehlung</h2>
             <p className="mt-2 text-sm text-muted">{storageRecommendation.note}</p>
             <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {storageRecommendation.productIds
@@ -135,7 +135,7 @@ export default async function ErgebnisPage({
       {plzCheck && (
         <Card className="mt-6">
           <CardBody>
-            <h2 className="font-semibold text-navy">
+            <h2 className="font-semibold text-heading">
               {plzCheck.status === "verfuegbar"
                 ? "Montagepartner verfügbar"
                 : plzCheck.status === "pruefung_erforderlich"
@@ -165,7 +165,7 @@ export default async function ErgebnisPage({
                   <Badge variant={ratingVariant[alt.rating]}>
                     {getRatingLabel(alt.rating)}
                   </Badge>
-                  <h3 className="mt-3 font-semibold text-navy">
+                  <h3 className="mt-3 font-semibold text-heading">
                     <Link
                       href={`/shop/produkt/${alt.product.slug}`}
                       className="hover:text-primary"
@@ -261,7 +261,7 @@ function RecommendationCard({ scored }: { scored: ScoredBundle }) {
             </h2>
             <p className="mt-2 text-muted">{product.shortDescription}</p>
 
-            <h3 className="mt-6 font-semibold text-navy">
+            <h3 className="mt-6 font-semibold text-heading">
               Warum dieses Set zu Ihnen passt
             </h3>
             <ul className="mt-2 list-inside list-disc space-y-1.5 text-sm text-ink">
@@ -272,7 +272,7 @@ function RecommendationCard({ scored }: { scored: ScoredBundle }) {
 
             {bundleItems.length > 0 && (
               <>
-                <h3 className="mt-6 font-semibold text-navy">Enthaltene Komponenten</h3>
+                <h3 className="mt-6 font-semibold text-heading">Enthaltene Komponenten</h3>
                 <ul className="mt-2 space-y-1.5 text-sm text-ink">
                   {bundleItems.map(({ item, component }) => (
                     <li key={component.id} className="flex justify-between gap-4">

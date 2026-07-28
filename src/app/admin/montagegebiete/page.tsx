@@ -19,7 +19,7 @@ export default function AdminMontagegebietePage() {
       </p>
       <div className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
         <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-line bg-sky-soft text-navy">
+          <thead className="border-b border-line bg-tint-soft text-heading">
             <tr>
               <th scope="col" className="px-4 py-3 font-medium">PLZ-Bereich</th>
               <th scope="col" className="px-4 py-3 font-medium">Ort / Gebiet</th>
@@ -35,7 +35,7 @@ export default function AdminMontagegebietePage() {
               const avail = availabilityLabel[a.availability];
               return (
                 <tr key={a.id}>
-                  <td className="px-4 py-3 font-medium text-navy">{a.plzPrefix}…</td>
+                  <td className="px-4 py-3 font-medium text-heading">{a.plzPrefix}…</td>
                   <td className="px-4 py-3">{a.place}</td>
                   <td className="px-4 py-3 text-muted">{a.region}</td>
                   <td className="px-4 py-3">

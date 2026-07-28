@@ -57,7 +57,7 @@ export default async function CheckoutSuccessPage({
       </p>
       {orderNumber && (
         <p className="mt-3 text-sm text-muted">
-          Ihre Bestellnummer: <span className="font-medium text-navy">{orderNumber}</span>
+          Ihre Bestellnummer: <span className="font-medium text-heading">{orderNumber}</span>
         </p>
       )}
       {demo === "1" && (

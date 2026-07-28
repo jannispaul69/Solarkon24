@@ -76,7 +76,7 @@ export default async function RatgeberArticlePage({
           <li aria-hidden className="flex items-center">
             <ChevronRight size={14} />
           </li>
-          <li aria-current="page" className="text-navy">
+          <li aria-current="page" className="text-heading">
             {article.title}
           </li>
         </ol>
@@ -105,7 +105,7 @@ export default async function RatgeberArticlePage({
         ))}
       </article>
 
-      <aside className="mt-12 rounded-card border border-line bg-sky-soft p-6 sm:p-8">
+      <aside className="mt-12 rounded-card border border-line bg-tint-soft p-6 sm:p-8">
         <h2 className="text-xl font-semibold">
           Bereit für Ihr eigenes Solarsystem?
         </h2>

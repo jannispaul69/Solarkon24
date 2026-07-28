@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/components/cart/cart-provider";
-import { PlaceholderImage } from "@/components/product/placeholder-image";
+import { ProductPhoto } from "@/components/product/product-photo";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/form";
@@ -39,7 +39,7 @@ export function CartView() {
   if (items.length === 0) {
     return (
       <div className="rounded-card border border-line bg-white p-10 text-center">
-        <h2 className="text-lg font-medium text-navy">Ihr Warenkorb ist leer.</h2>
+        <h2 className="text-lg font-medium text-heading">Ihr Warenkorb ist leer.</h2>
         <p className="mt-2 text-muted">
           Entdecken Sie unsere Komplettsets oder finden Sie mit dem
           Konfigurator ein passendes System.
@@ -86,10 +86,12 @@ export function CartView() {
               className="flex gap-4 rounded-card border border-line bg-white p-4"
             >
               <Link href={`/shop/produkt/${line.product.slug}`} className="shrink-0">
-                <PlaceholderImage
+                <ProductPhoto
+                  image={line.product.images[0]}
                   category={line.product.categorySlug}
-                  alt={line.product.images[0]?.alt ?? line.product.name}
+                  fallbackAlt={line.product.name}
                   className="h-24 w-28 rounded-lg"
+                  sizes="112px"
                   iconSize={28}
                 />
               </Link>
@@ -98,7 +100,7 @@ export function CartView() {
                   <div>
                     <Link
                       href={`/shop/produkt/${line.product.slug}`}
-                      className="font-medium text-navy hover:text-primary"
+                      className="font-medium text-heading hover:text-primary"
                     >
                       {line.product.name}
                     </Link>
@@ -112,7 +114,7 @@ export function CartView() {
                       </Badge>
                     )}
                   </div>
-                  <p className="font-semibold text-navy">
+                  <p className="font-semibold text-heading">
                     {formatPrice(line.lineTotalCents)}
                   </p>
                 </div>
@@ -158,7 +160,7 @@ export function CartView() {
         })}
 
         {cart.shipping.notes.map((note) => (
-          <p key={note} className="rounded-lg bg-sky-soft px-4 py-3 text-sm text-navy">
+          <p key={note} className="rounded-lg bg-tint-soft px-4 py-3 text-sm text-heading">
             {note}
           </p>
         ))}
@@ -216,7 +218,7 @@ export function CartView() {
                 : formatPrice(cart.shipping.costCents)}
             </dd>
           </div>
-          <div className="flex justify-between border-t border-line pt-3 text-base font-semibold text-navy">
+          <div className="flex justify-between border-t border-line pt-3 text-base font-semibold text-heading">
             <dt>Gesamtsumme</dt>
             <dd>{formatPrice(cart.totalCents)}</dd>
           </div>

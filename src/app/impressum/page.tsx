@@ -44,7 +44,13 @@ export default function ImpressumPage() {
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Registereintrag</h2>
-        <p className="mt-3">{company.commercialRegister}</p>
+        <p className="mt-3">
+          Eintragung im Handelsregister
+          <br />
+          Registergericht: {company.registerCourt}
+          <br />
+          Registernummer: {company.commercialRegister}
+        </p>
       </section>
 
       <section className="mt-8">
@@ -52,6 +58,21 @@ export default function ImpressumPage() {
         <p className="mt-3">
           Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:{" "}
           {company.vatId}
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-xl font-semibold">
+          Redaktionell verantwortlich
+        </h2>
+        <p className="mt-3">
+          Verantwortlich gemäß § 18 Abs. 2 MStV:
+          <br />
+          {company.legalName}
+          <br />
+          {company.contentResponsible}
+          <br />
+          {company.address}
         </p>
       </section>
 

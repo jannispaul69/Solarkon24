@@ -30,7 +30,7 @@ export default function RatgeberPage() {
           >
             <Card className="h-full transition-all group-hover:border-primary group-hover:shadow-md">
               <CardBody className="flex h-full flex-col">
-                <h2 className="text-lg font-semibold text-navy group-hover:text-primary">
+                <h2 className="text-lg font-semibold text-heading group-hover:text-primary">
                   {article.title}
                 </h2>
                 <p className="mt-2 text-sm text-muted">{article.excerpt}</p>

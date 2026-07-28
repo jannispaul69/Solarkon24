@@ -61,7 +61,7 @@ export function ShippingInfo({
         </p>
       )}
       {shipping.shippingClass === "spedition" && (
-        <p className="rounded-lg bg-sky-soft px-3 py-2 text-navy">
+        <p className="rounded-lg bg-tint-soft px-3 py-2 text-heading">
           {cls.label} – Terminvereinbarung nach Bestelleingang
         </p>
       )}

@@ -1,47 +1,19 @@
 import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
-import type {
-  AuditLogRecord,
-  EmailOutboxRecord,
-  InstallationRequestRecord,
-  LeadRecord,
-  OrderRecord,
-  PaymentEventRecord,
-  StatusHistoryRecord,
-} from "@/types/records";
+import type { DataStore, TableMap, TableName } from "@/lib/store/types";
+import { isSupabaseConfigured, SupabaseStore } from "@/lib/store/supabase-store";
+
+export type { DataStore, TableMap, TableName };
 
 /**
- * Minimal data-store abstraction.
+ * Datenhaltungs-Abstraktion.
  *
- * Development (no Supabase env): JSON files under .data/ (gitignored) so the
- * whole flow works locally without external services.
- * Production: swap in the Supabase-backed implementation — table and column
- * names match supabase/migrations 1:1 (see docs/architecture.md, "Data layer").
+ * Sind NEXT_PUBLIC_SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY gesetzt, läuft
+ * alles über Supabase (src/lib/store/supabase-store.ts). Andernfalls greift
+ * ein Dateispeicher unter .data/ (gitignored), damit die Anwendung ohne
+ * externe Dienste lauffähig bleibt.
  */
-
-export interface TableMap {
-  installation_requests: InstallationRequestRecord;
-  installation_request_status_history: StatusHistoryRecord;
-  leads: LeadRecord;
-  orders: OrderRecord;
-  payment_events: PaymentEventRecord;
-  audit_logs: AuditLogRecord;
-  email_outbox: EmailOutboxRecord;
-}
-
-export type TableName = keyof TableMap;
-
-export interface DataStore {
-  insert<T extends TableName>(table: T, row: TableMap[T]): Promise<void>;
-  list<T extends TableName>(table: T): Promise<TableMap[T][]>;
-  getById<T extends TableName>(table: T, id: string): Promise<TableMap[T] | null>;
-  update<T extends TableName>(
-    table: T,
-    id: string,
-    patch: Partial<TableMap[T]>,
-  ): Promise<TableMap[T] | null>;
-}
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 
@@ -107,11 +79,14 @@ let store: DataStore | null = null;
 
 export function getStore(): DataStore {
   if (!store) {
-    // TODO (Phase 2): return a Supabase-backed store when
-    // NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SECRET_KEY are configured.
-    store = new FileStore();
+    store = isSupabaseConfigured() ? new SupabaseStore() : new FileStore();
   }
   return store;
+}
+
+/** Welche Datenhaltung aktiv ist — für Anzeige im Adminbereich. */
+export function getStoreKind(): "supabase" | "datei" {
+  return isSupabaseConfigured() ? "supabase" : "datei";
 }
 
 export function newId(prefix: string): string {

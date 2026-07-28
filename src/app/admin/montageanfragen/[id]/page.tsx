@@ -67,7 +67,7 @@ export default async function AdminMontageanfrageDetailPage({
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <section className="overflow-hidden rounded-card border border-line bg-white">
-            <h2 className="border-b border-line bg-sky-soft px-4 py-2.5 font-medium text-navy">
+            <h2 className="border-b border-line bg-tint-soft px-4 py-2.5 font-medium text-heading">
               Anfragedaten
             </h2>
             <dl className="divide-y divide-line">
@@ -81,7 +81,7 @@ export default async function AdminMontageanfrageDetailPage({
           </section>
 
           <section className="overflow-hidden rounded-card border border-line bg-white">
-            <h2 className="border-b border-line bg-sky-soft px-4 py-2.5 font-medium text-navy">
+            <h2 className="border-b border-line bg-tint-soft px-4 py-2.5 font-medium text-heading">
               Einwilligungen
             </h2>
             <div className="space-y-3 px-4 py-3 text-sm">
@@ -119,7 +119,7 @@ export default async function AdminMontageanfrageDetailPage({
 
           {request.photo_names.length > 0 && (
             <section className="overflow-hidden rounded-card border border-line bg-white">
-              <h2 className="border-b border-line bg-sky-soft px-4 py-2.5 font-medium text-navy">
+              <h2 className="border-b border-line bg-tint-soft px-4 py-2.5 font-medium text-heading">
                 Hochgeladene Fotos
               </h2>
               <ul className="space-y-1.5 px-4 py-3 text-sm text-ink">
@@ -137,7 +137,7 @@ export default async function AdminMontageanfrageDetailPage({
           )}
 
           <section className="overflow-hidden rounded-card border border-line bg-white">
-            <h2 className="border-b border-line bg-sky-soft px-4 py-2.5 font-medium text-navy">
+            <h2 className="border-b border-line bg-tint-soft px-4 py-2.5 font-medium text-heading">
               Statusverlauf
             </h2>
             <ul className="divide-y divide-line">
@@ -173,7 +173,7 @@ export default async function AdminMontageanfrageDetailPage({
           />
           {partner && (
             <div className="mt-6 rounded-card border border-line bg-white p-5 text-sm">
-              <h2 className="font-semibold text-navy">Zugeordneter Partner</h2>
+              <h2 className="font-semibold text-heading">Zugeordneter Partner</h2>
               <p className="mt-2 text-ink">{partner.companyName}</p>
               <p className="text-muted">{partner.contactPerson}</p>
               <p className="text-muted">{partner.email}</p>

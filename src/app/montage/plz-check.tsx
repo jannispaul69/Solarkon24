@@ -59,7 +59,7 @@ export function PlzQuickCheck() {
             "mt-4 rounded-lg px-4 py-3 text-sm",
             result.status === "verfuegbar" && "bg-success-soft text-success",
             result.status === "pruefung_erforderlich" && "bg-warning-soft text-warning",
-            result.status === "nicht_verfuegbar" && "bg-sky-soft text-navy",
+            result.status === "nicht_verfuegbar" && "bg-tint-soft text-heading",
           )}
         >
           {result.message}

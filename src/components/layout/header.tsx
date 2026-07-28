@@ -46,8 +46,8 @@ export function Header() {
                   className={cn(
                     "rounded-md px-3 py-2 text-sm font-medium transition-colors",
                     pathname?.startsWith(item.href)
-                      ? "bg-sky-soft text-primary"
-                      : "text-ink hover:bg-sky-soft hover:text-primary",
+                      ? "bg-tint-soft text-primary"
+                      : "text-ink hover:bg-tint-soft hover:text-primary",
                   )}
                 >
                   {item.label}
@@ -63,21 +63,21 @@ export function Header() {
             aria-label="Produktsuche öffnen"
             aria-expanded={searchOpen}
             onClick={() => setSearchOpen((v) => !v)}
-            className="rounded-md p-2 text-ink hover:bg-sky-soft hover:text-primary"
+            className="rounded-md p-2 text-ink hover:bg-tint-soft hover:text-primary"
           >
             <Search size={20} aria-hidden />
           </button>
           <Link
             href="/konto"
             aria-label="Kundenkonto"
-            className="rounded-md p-2 text-ink hover:bg-sky-soft hover:text-primary"
+            className="rounded-md p-2 text-ink hover:bg-tint-soft hover:text-primary"
           >
             <User size={20} aria-hidden />
           </Link>
           <Link
             href="/warenkorb"
             aria-label={`Warenkorb${hydrated && count > 0 ? `, ${count} Artikel` : ""}`}
-            className="relative rounded-md p-2 text-ink hover:bg-sky-soft hover:text-primary"
+            className="relative rounded-md p-2 text-ink hover:bg-tint-soft hover:text-primary"
           >
             <ShoppingCart size={20} aria-hidden />
             {hydrated && count > 0 && (
@@ -101,7 +101,7 @@ export function Header() {
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="rounded-md p-2 text-ink hover:bg-sky-soft lg:hidden"
+            className="rounded-md p-2 text-ink hover:bg-tint-soft lg:hidden"
           >
             {mobileOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </button>
@@ -143,7 +143,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-md px-3 py-2.5 text-base font-medium text-ink hover:bg-sky-soft hover:text-primary"
+                  className="block rounded-md px-3 py-2.5 text-base font-medium text-ink hover:bg-tint-soft hover:text-primary"
                 >
                   {item.label}
                 </Link>

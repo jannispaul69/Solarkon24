@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 type BadgeVariant = "default" | "success" | "warning" | "error" | "info" | "demo";
 
 const styles: Record<BadgeVariant, string> = {
-  default: "bg-sky text-navy",
+  default: "bg-tint text-heading",
   success: "bg-success-soft text-success",
   warning: "bg-warning-soft text-warning",
   error: "bg-error-soft text-error",
-  info: "bg-sky-soft text-primary",
+  info: "bg-tint-soft text-primary",
   demo: "bg-warning-soft text-warning border border-warning/30",
 };
 

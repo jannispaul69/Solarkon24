@@ -13,7 +13,7 @@ import type { CategorySlug } from "@/types/catalog";
 import { cn } from "@/lib/utils";
 
 /**
- * Branded image placeholder (no stock photos): sky-blue surface with a
+ * Branded image fallback, used when a product has no photo: tinted surface with a
  * category icon and caption. Swapped for real product photos later —
  * the alt text is already maintained per image in the product data.
  */
@@ -46,12 +46,12 @@ export function PlaceholderImage({
       role="img"
       aria-label={alt}
       className={cn(
-        "flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-sky-soft to-sky text-primary",
+        "flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-tint-soft to-tint text-primary",
         className,
       )}
     >
       <Icon size={iconSize} strokeWidth={1.5} aria-hidden />
-      <span className="text-xs text-navy/60">Produktbild folgt</span>
+      <span className="text-xs text-heading/60">Produktbild folgt</span>
     </div>
   );
 }

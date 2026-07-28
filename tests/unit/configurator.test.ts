@@ -77,21 +77,41 @@ describe("evaluateConfigurator", () => {
     const excludedIds = result.excluded.map((e) => e.product.id);
     expect(excludedIds).toContain("set-flachdach-1600");
     expect(excludedIds).toContain("set-garage-2000");
+    // Die Terrassen-tauglichen Sets scheitern am Budget, nicht am Montageort.
     expect(
       result.excluded
-        .filter((e) => e.product.id !== "set-balkon-800")
+        .filter((e) =>
+          ["set-flachdach-1600", "set-garage-2000"].includes(e.product.id),
+        )
         .every((e) => e.reason.includes("Budget")),
     ).toBe(true);
     expect(result.recommendation).toBeNull();
     expect(result.consultationSuggested).toBe(true);
   });
 
-  it("recommends storage when wanted but not included in the recommended set", () => {
+  it("prefers a balcony set with storage when storage is wanted", () => {
     const result = evaluateConfigurator(
       { ...baseAnswers, storage: "ja" },
       bundles,
     );
-    expect(result.recommendation?.product.id).toBe("set-balkon-800");
+    expect(result.recommendation?.product.id).toBe("set-balkon-speicher");
+    expect(result.recommendation?.product.bundle?.includesStorage).toBe(true);
+  });
+
+  it("recommends storage when wanted but not included in the recommended set", () => {
+    // Für die Terrasse gibt es kein Set mit Speicher — der Speicher wird
+    // deshalb als Ergänzung vorgeschlagen.
+    const result = evaluateConfigurator(
+      {
+        ...baseAnswers,
+        placement: "terrasse",
+        area: "gross",
+        storage: "ja",
+        budget: "bis_1500",
+      },
+      bundles,
+    );
+    expect(result.recommendation?.product.bundle?.includesStorage).toBe(false);
     expect(result.storageRecommendation.recommended).toBe(true);
     expect(result.storageRecommendation.productIds).toContain("sp-2");
   });

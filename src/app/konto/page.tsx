@@ -62,7 +62,7 @@ export default function KontoPage() {
               <Card className="h-full transition-colors group-hover:border-primary">
                 <CardBody className="p-4 sm:p-5">
                   <Icon size={22} aria-hidden className="text-primary" />
-                  <h2 className="mt-2 font-semibold text-navy">{title}</h2>
+                  <h2 className="mt-2 font-semibold text-heading">{title}</h2>
                   <p className="mt-1 text-sm text-muted">{text}</p>
                 </CardBody>
               </Card>
@@ -70,7 +70,7 @@ export default function KontoPage() {
           ))}
         </div>
 
-        <p className="mt-8 rounded-lg bg-sky-soft px-4 py-3 text-sm text-navy">
+        <p className="mt-8 rounded-lg bg-tint-soft px-4 py-3 text-sm text-heading">
           Sie haben eine Frage zu einer bestehenden Bestellung? Unsere{" "}
           <Link href="/kontakt" className="underline">
             Kontaktseite

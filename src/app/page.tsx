@@ -11,7 +11,8 @@ import {
   Truck,
   Wrench,
 } from "lucide-react";
-import { HeroIllustration } from "@/components/home/hero-illustration";
+import Image from "next/image";
+import { stockImages, unsplashUrl } from "@/lib/images";
 import { ProductCard } from "@/components/product/product-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
@@ -64,7 +65,16 @@ function Hero() {
             </ButtonLink>
           </div>
         </div>
-        <HeroIllustration className="w-full max-w-lg justify-self-center lg:justify-self-end" />
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-tint-soft lg:justify-self-end">
+          <Image
+            src={unsplashUrl(stockImages.heroBalkon, 1200)}
+            alt="Balkon mit montiertem Solarmodul"
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );
@@ -80,10 +90,10 @@ const trustItems = [
 
 function TrustBar() {
   return (
-    <section aria-label="Vertrauen" className="border-y border-line bg-sky-soft">
+    <section aria-label="Vertrauen" className="border-y border-line bg-tint-soft">
       <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-4 py-5 sm:px-6 lg:px-8">
         {trustItems.map(({ icon: Icon, label }) => (
-          <li key={label} className="flex items-center gap-2 text-sm text-navy">
+          <li key={label} className="flex items-center gap-2 text-sm text-heading">
             <Icon size={18} aria-hidden className="text-primary" />
             {label}
           </li>
@@ -242,11 +252,11 @@ function HowItWorks() {
             <li key={step.title} className="relative">
               <span
                 aria-hidden
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-sky text-base font-semibold text-primary"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-tint text-base font-semibold text-primary"
               >
                 {i + 1}
               </span>
-              <h3 className="mt-3 font-semibold text-navy">{step.title}</h3>
+              <h3 className="mt-3 font-semibold text-heading">{step.title}</h3>
               <p className="mt-1.5 text-sm text-muted">{step.text}</p>
             </li>
           ))}
@@ -259,7 +269,7 @@ function HowItWorks() {
 function InstallationBanner() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="rounded-2xl bg-navy px-6 py-10 text-white sm:px-10">
+      <div className="rounded-2xl bg-heading px-6 py-10 text-white sm:px-10">
         <div className="max-w-3xl">
           <h2 className="text-2xl font-semibold text-white sm:text-3xl">
             Montage gewünscht? Wir unterstützen Sie gerne.
@@ -309,7 +319,7 @@ function RatgeberTeaser() {
             >
               <Card className="h-full transition-all group-hover:border-primary group-hover:shadow-md">
                 <CardBody>
-                  <h3 className="font-semibold text-navy group-hover:text-primary">
+                  <h3 className="font-semibold text-heading group-hover:text-primary">
                     {article.title}
                   </h3>
                   <p className="mt-2 text-sm text-muted">{article.excerpt}</p>

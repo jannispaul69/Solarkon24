@@ -58,10 +58,15 @@ export interface ProductSpec {
   value: string;
 }
 
-/** Placeholder imagery: rendered as branded SVG placeholders, no stock photos. */
 export interface ProductImage {
   id: string;
   alt: string;
+  /**
+   * Unsplash-Foto-ID (Symbolbild für die Entwicklungsphase, siehe
+   * src/lib/images.ts). Fehlt sie, rendert die UI den gebrandeten
+   * Icon-Platzhalter.
+   */
+  unsplashId?: string;
 }
 
 export interface ProductDocument {
@@ -131,7 +136,13 @@ export interface Product {
   active: boolean;
   bestseller: boolean;
   isNew: boolean;
-  /** All seed products are demo data and must be flagged as such. */
+  /** Frei erfundener Beispielartikel (kein reales Produkt). */
   isDemo: boolean;
+  /**
+   * Reales Produkt, dessen Preis- und Datenblattangaben noch nicht mit
+   * Hersteller und Einkauf abgeglichen sind. Wird auf der Produktseite
+   * als Hinweis ausgewiesen und muss vor dem Livegang auf false stehen.
+   */
+  dataProvisional: boolean;
   bundle?: BundleInfo;
 }

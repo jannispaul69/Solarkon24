@@ -21,7 +21,7 @@ export function Logo({
       aria-label={`${shopConfig.name} – zur Startseite`}
       className={cn(
         "inline-flex items-baseline text-2xl font-semibold tracking-tight",
-        inverted ? "text-white" : "text-navy",
+        inverted ? "text-white" : "text-heading",
         className,
       )}
     >

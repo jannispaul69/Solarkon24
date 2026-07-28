@@ -18,7 +18,7 @@ export default function AdminPartnerPage() {
         {installationPartners.map((p) => (
           <div key={p.id} className="rounded-card border border-line bg-white p-5">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-semibold text-navy">{p.companyName}</h2>
+              <h2 className="font-semibold text-heading">{p.companyName}</h2>
               <Badge variant={p.active ? "success" : "error"}>
                 {p.active ? "aktiv" : "inaktiv"}
               </Badge>

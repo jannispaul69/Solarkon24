@@ -9,10 +9,10 @@ const buttonVariants = cva(
       variant: {
         primary:
           "bg-primary text-white hover:bg-primary-hover active:bg-primary-active",
-        secondary: "bg-sky text-navy hover:bg-[#cbe4fc]",
+        secondary: "bg-tint text-heading hover:bg-[#f6d0d3]",
         outline:
-          "border border-line-strong bg-white text-navy hover:border-primary hover:text-primary",
-        ghost: "text-primary hover:bg-sky-soft",
+          "border border-line-strong bg-white text-heading hover:border-primary hover:text-primary",
+        ghost: "text-primary hover:bg-tint-soft",
         danger: "bg-error text-white hover:opacity-90",
       },
       size: {

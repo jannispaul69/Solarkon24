@@ -19,7 +19,7 @@ export default async function AdminLeadsPage() {
       ) : (
         <div className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-line bg-sky-soft text-navy">
+            <thead className="border-b border-line bg-tint-soft text-heading">
               <tr>
                 <th scope="col" className="px-4 py-3 font-medium">Eingang</th>
                 <th scope="col" className="px-4 py-3 font-medium">Art</th>

@@ -28,7 +28,7 @@ export default async function AdminPostausgangPage() {
                 <span className="text-muted">an {m.to}</span>
                 <span className="text-muted">({m.template})</span>
               </div>
-              <p className="mt-2 font-medium text-navy">{m.subject}</p>
+              <p className="mt-2 font-medium text-heading">{m.subject}</p>
               <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-page p-3 text-xs text-ink">
                 {m.body}
               </pre>

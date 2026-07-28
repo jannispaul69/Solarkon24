@@ -57,7 +57,7 @@ export default async function BeratungPage({
               <Card key={title}>
                 <CardBody className="p-4 sm:p-5">
                   <Icon size={22} aria-hidden className="text-primary" />
-                  <h2 className="mt-2 font-semibold text-navy">{title}</h2>
+                  <h2 className="mt-2 font-semibold text-heading">{title}</h2>
                   <p className="mt-1 text-sm text-muted">{text}</p>
                 </CardBody>
               </Card>

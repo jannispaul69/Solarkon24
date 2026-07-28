@@ -51,7 +51,7 @@ export function WorkflowPanel({
   return (
     <div className="space-y-6 rounded-card border border-line bg-white p-5">
       <div>
-        <h2 className="font-semibold text-navy">Status ändern</h2>
+        <h2 className="font-semibold text-heading">Status ändern</h2>
         <div className="mt-3 space-y-3">
           <div>
             <Label htmlFor="wf-status">Neuer Status</Label>
@@ -89,7 +89,7 @@ export function WorkflowPanel({
       </div>
 
       <div className="border-t border-line pt-5">
-        <h2 className="font-semibold text-navy">Montagepartner zuordnen</h2>
+        <h2 className="font-semibold text-heading">Montagepartner zuordnen</h2>
         <div className="mt-3 space-y-3">
           <div>
             <Label htmlFor="wf-partner">Partner</Label>
@@ -118,7 +118,7 @@ export function WorkflowPanel({
       </div>
 
       <div className="border-t border-line pt-5">
-        <h2 className="font-semibold text-navy">Datenweitergabe</h2>
+        <h2 className="font-semibold text-heading">Datenweitergabe</h2>
         <p className="mt-2 text-sm text-muted">
           {hasReferralConsent
             ? "Die Einwilligung zur Datenweitergabe liegt vor."

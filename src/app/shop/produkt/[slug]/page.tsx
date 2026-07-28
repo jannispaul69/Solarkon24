@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FileText, MessageCircle, Wrench } from "lucide-react";
 import { AddToCart } from "@/components/product/add-to-cart";
-import { PlaceholderImage } from "@/components/product/placeholder-image";
+import { ProductPhoto } from "@/components/product/product-photo";
 import { Price } from "@/components/product/price";
 import { ProductCard } from "@/components/product/product-card";
 import { ShippingInfo } from "@/components/product/shipping-info";
@@ -123,25 +123,34 @@ export default async function ProductPage({
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         {/* Gallery */}
         <div className="space-y-3">
-          <PlaceholderImage
+          <ProductPhoto
+            image={product.images[0]}
             category={product.categorySlug}
-            alt={product.images[0]?.alt ?? product.name}
+            fallbackAlt={product.name}
             className="aspect-[4/3] w-full rounded-card border border-line"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            priority
             iconSize={72}
           />
           {product.images.length > 1 && (
             <div className="grid grid-cols-4 gap-3">
               {product.images.slice(1).map((img) => (
-                <PlaceholderImage
+                <ProductPhoto
                   key={img.id}
+                  image={img}
                   category={product.categorySlug}
-                  alt={img.alt}
+                  fallbackAlt={product.name}
                   className="aspect-square rounded-lg border border-line"
+                  sizes="120px"
                   iconSize={24}
                 />
               ))}
             </div>
           )}
+          <p className="text-xs text-muted">
+            Abbildungen sind derzeit Symbolbilder und zeigen nicht zwingend den
+            gelieferten Artikel.
+          </p>
         </div>
 
         {/* Buy area */}
@@ -237,7 +246,7 @@ export default async function ProductPage({
           <div className="mt-4 overflow-hidden rounded-card border border-line bg-white">
             {specGroups.map((group) => (
               <div key={group}>
-                <p className="border-b border-line bg-sky-soft px-4 py-2 text-sm font-medium text-navy">
+                <p className="border-b border-line bg-tint-soft px-4 py-2 text-sm font-medium text-heading">
                   {group}
                 </p>
                 <dl>
@@ -256,10 +265,12 @@ export default async function ProductPage({
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-muted">
-            Alle technischen Angaben sind Demo-Werte und werden vor dem
-            Livegang durch geprüfte Herstellerdaten ersetzt.
-          </p>
+          {product.dataProvisional && (
+            <p className="mt-3 text-xs text-muted">
+              Preis und technische Angaben sind vorläufig und werden vor dem
+              Livegang mit den Herstellerdaten abgeglichen.
+            </p>
+          )}
         </div>
       </div>
 

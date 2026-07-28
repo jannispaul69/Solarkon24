@@ -21,7 +21,7 @@ export function Price({
   return (
     <div>
       <p className="flex flex-wrap items-baseline gap-2">
-        <span className={cn("font-semibold text-navy", sizes[size])}>
+        <span className={cn("font-semibold text-heading", sizes[size])}>
           {formatPrice(cents)}
         </span>
         {compareAtCents != null && compareAtCents > cents && (

@@ -57,7 +57,7 @@ export default function VersandPage() {
         <div className="mt-6 overflow-x-auto rounded-card border border-line">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <thead>
-              <tr className="border-b border-line bg-sky-soft text-navy">
+              <tr className="border-b border-line bg-tint-soft text-heading">
                 <th scope="col" className="px-4 py-3 font-medium">
                   Versandart
                 </th>
@@ -72,7 +72,7 @@ export default function VersandPage() {
             <tbody>
               {sortedClasses.map((cls) => (
                 <tr key={cls.id} className="border-b border-line last:border-b-0">
-                  <td className="px-4 py-3 align-top font-medium text-navy">
+                  <td className="px-4 py-3 align-top font-medium text-heading">
                     {cls.label}
                   </td>
                   <td className="px-4 py-3 align-top text-muted">
@@ -99,7 +99,7 @@ export default function VersandPage() {
             </tbody>
           </table>
         </div>
-        <Card className="mt-4 bg-sky-soft">
+        <Card className="mt-4 bg-tint-soft">
           <CardBody className="flex items-start gap-3 p-4 sm:p-5">
             <Info size={20} aria-hidden className="mt-0.5 shrink-0 text-primary" />
             <p className="text-sm text-ink">

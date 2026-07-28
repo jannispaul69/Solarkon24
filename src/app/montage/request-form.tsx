@@ -66,10 +66,10 @@ export function InstallationRequestForm({ presetPlz }: { presetPlz?: string }) {
         </h3>
         <p className="mt-3 text-muted">
           Ihre Anfragenummer:{" "}
-          <span className="font-medium text-navy">{serverState.requestId}</span>
+          <span className="font-medium text-heading">{serverState.requestId}</span>
         </p>
         {serverState.statusMessage && (
-          <p className="mx-auto mt-4 max-w-xl rounded-lg bg-sky-soft px-4 py-3 text-sm text-navy">
+          <p className="mx-auto mt-4 max-w-xl rounded-lg bg-tint-soft px-4 py-3 text-sm text-heading">
             {serverState.statusMessage}
           </p>
         )}
@@ -97,7 +97,7 @@ export function InstallationRequestForm({ presetPlz }: { presetPlz?: string }) {
       />
 
       <fieldset className="space-y-4">
-        <legend className="text-lg font-semibold text-navy">Ihre Kontaktdaten</legend>
+        <legend className="text-lg font-semibold text-heading">Ihre Kontaktdaten</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="firstName">Vorname *</Label>
@@ -123,7 +123,7 @@ export function InstallationRequestForm({ presetPlz }: { presetPlz?: string }) {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-lg font-semibold text-navy">Installationsort</legend>
+        <legend className="text-lg font-semibold text-heading">Installationsort</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="street">Straße und Hausnummer *</Label>
@@ -167,7 +167,7 @@ export function InstallationRequestForm({ presetPlz }: { presetPlz?: string }) {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-lg font-semibold text-navy">Ihr Projekt</legend>
+        <legend className="text-lg font-semibold text-heading">Ihr Projekt</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="placement">Montageort *</Label>
@@ -270,7 +270,7 @@ export function InstallationRequestForm({ presetPlz }: { presetPlz?: string }) {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-lg font-semibold text-navy">Fotos (optional)</legend>
+        <legend className="text-lg font-semibold text-heading">Fotos (optional)</legend>
         <p className="text-sm text-muted">
           Fotos helfen dem Montagepartner, Ihre Situation realistisch
           einzuschätzen. Erlaubt sind JPG, PNG, WebP und HEIC bis 8 MB pro
@@ -285,7 +285,7 @@ export function InstallationRequestForm({ presetPlz }: { presetPlz?: string }) {
                 name={`photo_${cat.id}`}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/heic"
-                className="block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-sky file:px-3 file:py-2 file:text-sm file:font-medium file:text-navy hover:file:bg-sky/70"
+                className="block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-tint file:px-3 file:py-2 file:text-sm file:font-medium file:text-heading hover:file:bg-tint/70"
               />
               <FieldHint>{cat.hint}</FieldHint>
             </div>
@@ -294,7 +294,7 @@ export function InstallationRequestForm({ presetPlz }: { presetPlz?: string }) {
       </fieldset>
 
       <fieldset className="space-y-3">
-        <legend className="text-lg font-semibold text-navy">Einwilligungen</legend>
+        <legend className="text-lg font-semibold text-heading">Einwilligungen</legend>
         <label className="flex items-start gap-2.5 text-sm text-ink">
           <input type="checkbox" className="mt-1" {...register("consentContact")} />
           <span>
