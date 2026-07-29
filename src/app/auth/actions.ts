@@ -27,10 +27,10 @@ const passwordSchema = z
 async function limitOrFail(bucket: string): Promise<string | null> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  const ok = checkRateLimit(`${bucket}:${ip}`, {
+  const { allowed: ok } = await checkRateLimit(`${bucket}:${ip}`, {
     limit: 8,
     windowMs: 300_000,
-  }).allowed;
+  });
   return ok ? null : "Zu viele Versuche. Bitte warten Sie einige Minuten.";
 }
 

@@ -150,6 +150,8 @@ export interface OrderRecord {
   id: string;
   created_at: string;
   order_number: string;
+  /** Gesetzt, wenn die Bestellung im angemeldeten Zustand entstanden ist. */
+  user_id: string | null;
   email: string | null;
   payment_provider: "stripe" | "demo";
   stripe_session_id: string | null;

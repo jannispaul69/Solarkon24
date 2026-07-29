@@ -29,7 +29,10 @@ export async function emailConfiguratorResult(
 ): Promise<EmailResultState> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (!checkRateLimit(`konfig-mail:${ip}`, { limit: 5, windowMs: 60_000 }).allowed) {
+  if (
+    !(await checkRateLimit(`konfig-mail:${ip}`, { limit: 5, windowMs: 60_000 }))
+      .allowed
+  ) {
     return { ok: false, error: "Zu viele Anfragen. Bitte versuchen Sie es später erneut." };
   }
 

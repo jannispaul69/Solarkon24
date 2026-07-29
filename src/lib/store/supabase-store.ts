@@ -84,6 +84,7 @@ export class SupabaseStore implements DataStore {
         .insert({
           id: o.id,
           order_number: o.order_number,
+          user_id: o.user_id,
           email: o.email,
           status: o.status,
           payment_status: o.payment_status,
@@ -348,6 +349,7 @@ function mapOrderRow(o: Record<string, unknown>): OrderRecord {
     id: o.id as string,
     created_at: o.created_at as string,
     order_number: o.order_number as string,
+    user_id: (o.user_id as string | null) ?? null,
     email: (o.email as string | null) ?? null,
     payment_provider: o.payment_provider as OrderRecord["payment_provider"],
     stripe_session_id: (o.stripe_session_id as string | null) ?? null,

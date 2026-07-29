@@ -5,6 +5,7 @@ import { priceCart, type CartItemInput, type PricedCart } from "@/lib/cart/prici
 import { getPaymentProvider } from "@/lib/payment";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { shopConfig } from "@/config/shop";
+import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
  * Server actions for cart pricing and checkout. The client sends only ids and
@@ -35,7 +36,10 @@ export async function startCheckoutAction(
 ): Promise<{ url?: string; error?: string }> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (!checkRateLimit(`checkout:${ip}`, { limit: 10, windowMs: 60_000 }).allowed) {
+  if (
+    !(await checkRateLimit(`checkout:${ip}`, { limit: 10, windowMs: 60_000 }))
+      .allowed
+  ) {
     return {
       error: "Zu viele Anfragen. Bitte versuchen Sie es in einer Minute erneut.",
     };
@@ -56,11 +60,19 @@ export async function startCheckoutAction(
   const proto = h.get("x-forwarded-proto") ?? "http";
   const origin = host ? `${proto}://${host}` : shopConfig.baseUrl;
 
+  // Ist jemand angemeldet, wird die Bestellung dem Konto zugeordnet und
+  // erscheint dort in der Bestellübersicht.
+  const supabase = await getSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   try {
     const result = await getPaymentProvider().createCheckout({
       cart,
       couponCode: couponCode ?? null,
       origin,
+      user: user ? { id: user.id, email: user.email ?? null } : null,
     });
     return { url: result.url };
   } catch (err) {

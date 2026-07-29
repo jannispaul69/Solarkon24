@@ -33,7 +33,10 @@ export async function createLead(
 ): Promise<LeadFormState> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (!checkRateLimit(`lead:${ip}`, { limit: 5, windowMs: 300_000 }).allowed) {
+  if (
+    !(await checkRateLimit(`lead:${ip}`, { limit: 5, windowMs: 300_000 }))
+      .allowed
+  ) {
     return { ok: false, error: "Zu viele Anfragen. Bitte versuchen Sie es später erneut." };
   }
 

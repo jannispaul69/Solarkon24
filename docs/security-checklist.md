@@ -83,3 +83,20 @@ Diese Liste wird bei jeder sicherheitsrelevanten Änderung gepflegt.
   könnten beide Aufrufe den Guard passieren. Mit Supabase über einen
   `INSERT`-Konflikt auf dem Primärschlüssel von `payment_events` lösen
   (die Tabelle ist dafür bereits angelegt).
+
+## Nachtrag (29.07.2026, nach dem Livegang)
+
+- **Rate Limiting läuft jetzt über die Datenbank** (`public.check_rate_limit`,
+  Migration `0008_shared_rate_limit`). Der frühere Speicher-Zähler galt pro
+  Instanz und war auf Vercel damit weitgehend wirkungslos. Fällt die Datenbank
+  aus, wird der Zugriff bewusst zugelassen — eine Störung der Zählung darf den
+  Shop nicht blockieren. Abgelaufene Einträge räumt
+  `public.prune_rate_limits()` auf; ein regelmäßiger Aufruf ist sinnvoll,
+  zwingend ist er nicht.
+- **Kein stiller Dateispeicher in der Produktion:** Fehlt
+  `SUPABASE_SERVICE_ROLE_KEY`, bricht die Anwendung mit klarer Meldung ab,
+  statt auf ein Dateisystem auszuweichen, das es auf Vercel nicht gibt.
+- **Security-Header sind live geprüft** (CSP, HSTS, X-Content-Type-Options,
+  Referrer-Policy, X-Frame-Options) — siehe docs/deployment-vercel.md.
+- **Offen:** Die CSP erlaubt weiterhin `'unsafe-inline'` für Skripte. Eine
+  nonce-basierte Policy ist der nächste Ausbauschritt.

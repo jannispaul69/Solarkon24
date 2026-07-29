@@ -21,6 +21,8 @@ export interface CheckoutInput {
   cart: PricedCart;
   couponCode: string | null;
   origin: string;
+  /** Angemeldete Kundin oder Kunde, falls vorhanden. */
+  user?: { id: string; email: string | null } | null;
 }
 
 export interface CheckoutResult {
@@ -44,7 +46,8 @@ function buildOrderRecord(
     id: newId(),
     created_at: nowIso(),
     order_number: `SK-${Date.now().toString(36).toUpperCase()}`,
-    email: null,
+    user_id: input.user?.id ?? null,
+    email: input.user?.email ?? null,
     payment_provider: provider,
     stripe_session_id: sessionId,
     payment_status: paymentStatus,
