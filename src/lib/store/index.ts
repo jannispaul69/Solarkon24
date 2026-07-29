@@ -79,7 +79,21 @@ let store: DataStore | null = null;
 
 export function getStore(): DataStore {
   if (!store) {
-    store = isSupabaseConfigured() ? new SupabaseStore() : new FileStore();
+    if (isSupabaseConfigured()) {
+      store = new SupabaseStore();
+    } else {
+      // Der Dateispeicher ist eine reine Entwicklungshilfe. In der Produktion
+      // (z. B. auf Vercel) gibt es kein beschreibbares Dateisystem — dort
+      // würde er still scheitern und Bestellungen verlieren.
+      if (process.env.NODE_ENV === "production") {
+        throw new Error(
+          "SUPABASE_SERVICE_ROLE_KEY fehlt. In der Produktion ist der lokale " +
+            "Dateispeicher nicht verfügbar; Bestellungen und Anfragen könnten " +
+            "sonst verloren gehen. Bitte die Supabase-Variablen setzen.",
+        );
+      }
+      store = new FileStore();
+    }
   }
   return store;
 }

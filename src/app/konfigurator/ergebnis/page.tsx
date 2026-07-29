@@ -15,6 +15,7 @@ import {
   type SuitabilityRating,
 } from "@/lib/configurator/engine";
 import { parseAnswersFromSearchParams } from "@/lib/configurator/schema";
+import { loadServiceAreas } from "@/lib/installation/service-areas-db";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types/catalog";
 import { EmailResultForm } from "./email-result-form";
@@ -54,7 +55,11 @@ export default async function ErgebnisPage({
     );
   }
 
-  const result = evaluateConfigurator(answers, await getBundles());
+  const result = evaluateConfigurator(
+    answers,
+    await getBundles(),
+    await loadServiceAreas(),
+  );
   const storageProducts = (
     await Promise.all(
       result.storageRecommendation.productIds.map((id) => getProductById(id)),

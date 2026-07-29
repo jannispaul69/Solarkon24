@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { sendMail } from "@/lib/email";
-import { getPartnerById } from "@/data/partners";
+import { getPartnerByIdFromDb } from "@/lib/installation/partners-db";
 import { getStore, newId, nowIso } from "@/lib/store";
 import {
   installationStatusLabels,
@@ -94,7 +94,7 @@ export async function assignPartner(
   const store = getStore();
   const request = await store.getById("installation_requests", requestId);
   if (!request) return { ok: false, error: "Anfrage nicht gefunden." };
-  const partner = getPartnerById(partnerId);
+  const partner = await getPartnerByIdFromDb(partnerId);
   if (!partner || !partner.active) {
     return { ok: false, error: "Montagepartner nicht gefunden oder inaktiv." };
   }
@@ -144,7 +144,7 @@ export async function transmitToPartner(
     };
   }
 
-  const partner = getPartnerById(request.partner_id);
+  const partner = await getPartnerByIdFromDb(request.partner_id);
   const now = nowIso();
   await store.update("installation_requests", requestId, {
     status: "an_partner_uebermittelt",

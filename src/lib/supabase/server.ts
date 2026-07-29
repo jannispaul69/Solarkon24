@@ -47,9 +47,25 @@ export function isSupabaseAuthConfigured(): boolean {
  * Security für die anonyme Rolle.
  */
 export function getSupabasePublicClient(): SupabaseClient {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
-  );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  // Ohne diese Werte kann der Katalog nicht geladen werden. Die Meldung nennt
+  // die fehlende Variable, damit ein Build-Abbruch sofort erklärbar ist.
+  if (!url || !key) {
+    throw new Error(
+      "Supabase ist nicht konfiguriert: " +
+        [
+          !url ? "NEXT_PUBLIC_SUPABASE_URL" : null,
+          !key ? "NEXT_PUBLIC_SUPABASE_ANON_KEY" : null,
+        ]
+          .filter(Boolean)
+          .join(" und ") +
+        " fehlt. Bitte in der Umgebung setzen (lokal .env.local, auf Vercel unter Project Settings → Environment Variables).",
+    );
+  }
+
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }

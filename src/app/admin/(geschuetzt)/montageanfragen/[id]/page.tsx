@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { formatDateTime } from "@/lib/format";
-import { installationPartners, getPartnerById } from "@/data/partners";
+import { loadPartners, getPartnerByIdFromDb } from "@/lib/installation/partners-db";
 import { photoCategories } from "@/lib/installation/schema";
 import { getStore } from "@/lib/store";
 import { installationStatusLabels } from "@/types/records";
@@ -26,7 +26,9 @@ export default async function AdminMontageanfrageDetailPage({
   const history = (await store.list("installation_request_status_history"))
     .filter((h) => h.request_id === id)
     .reverse();
-  const partner = request.partner_id ? getPartnerById(request.partner_id) : null;
+  const partner = request.partner_id
+    ? ((await getPartnerByIdFromDb(request.partner_id)) ?? null)
+    : null;
 
   const fields: [string, string][] = [
     ["Name", `${request.first_name} ${request.last_name}`],
@@ -168,7 +170,7 @@ export default async function AdminMontageanfrageDetailPage({
           <WorkflowPanel
             requestId={request.id}
             currentStatus={request.status}
-            partners={installationPartners
+            partners={(await loadPartners())
               .filter((p) => p.active)
               .map((p) => ({ id: p.id, label: `${p.companyName} (${p.partnerNumber})` }))}
             hasReferralConsent={request.consent_partner_referral !== null}

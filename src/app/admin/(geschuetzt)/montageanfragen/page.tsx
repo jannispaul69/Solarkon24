@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { formatDateTime } from "@/lib/format";
-import { getPartnerById } from "@/data/partners";
+import { loadPartners } from "@/lib/installation/partners-db";
 import { getStore } from "@/lib/store";
 import { installationStatusLabels } from "@/types/records";
 import { requireArea } from "@/lib/auth/guard";
@@ -12,6 +12,9 @@ export default async function AdminMontageanfragenPage() {
   await requireArea("montage");
 
   const requests = [...(await getStore().list("installation_requests"))].reverse();
+  const partnerNames = new Map(
+    (await loadPartners()).map((p) => [p.id, p.companyName]),
+  );
 
   return (
     <div>
@@ -63,7 +66,7 @@ export default async function AdminMontageanfragenPage() {
                   </td>
                   <td className="px-4 py-3 text-muted">
                     {r.partner_id
-                      ? (getPartnerById(r.partner_id)?.companyName ?? r.partner_id)
+                      ? (partnerNames.get(r.partner_id) ?? r.partner_id)
                       : "–"}
                   </td>
                 </tr>

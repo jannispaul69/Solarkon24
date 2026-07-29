@@ -12,6 +12,7 @@ import {
   photoCategories,
 } from "@/lib/installation/schema";
 import { checkInstallationPlz } from "@/lib/installation/service-area";
+import { loadServiceAreas } from "@/lib/installation/service-areas-db";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getStore, newId, nowIso } from "@/lib/store";
 import type { InstallationRequestStatus } from "@/types/records";
@@ -22,7 +23,7 @@ export async function checkPlzAction(plz: string): Promise<{
   message: string;
   region: string | null;
 }> {
-  const result = checkInstallationPlz(plz);
+  const result = checkInstallationPlz(plz, await loadServiceAreas());
   return {
     status: result.status,
     message: result.message,
@@ -111,7 +112,7 @@ export async function createInstallationRequest(
   }
 
   // PLZ pre-check decides the initial workflow status.
-  const plzCheck = checkInstallationPlz(data.plz);
+  const plzCheck = checkInstallationPlz(data.plz, await loadServiceAreas());
   const initialStatus: InstallationRequestStatus =
     plzCheck.status === "verfuegbar"
       ? "automatisch_vorgeprueft"

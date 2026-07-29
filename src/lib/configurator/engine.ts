@@ -3,6 +3,7 @@ import {
   checkInstallationPlz,
   type PlzCheckResult,
 } from "@/lib/installation/service-area";
+import type { ServiceArea } from "@/data/service-areas";
 import type { Placement, Product } from "@/types/catalog";
 
 /**
@@ -75,6 +76,8 @@ export function getRatingLabel(rating: SuitabilityRating): string {
 export function evaluateConfigurator(
   answers: ConfiguratorAnswers,
   bundles: Product[],
+  /** Montagegebiete; ohne Angabe greifen die Beispieldaten aus src/data. */
+  serviceAreas?: ServiceArea[],
 ): ConfiguratorResult {
   const w = scoringParams.weights;
   const availableArea = scoringParams.areaSqm[answers.area] ?? 6;
@@ -240,7 +243,7 @@ export function evaluateConfigurator(
   // PLZ / installation availability.
   const plzCheck =
     answers.installation !== "nein" && answers.plz
-      ? checkInstallationPlz(answers.plz)
+      ? checkInstallationPlz(answers.plz, serviceAreas)
       : null;
 
   // Consultation suggestion.

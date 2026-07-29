@@ -1,7 +1,10 @@
 import { Badge } from "@/components/ui/badge";
-import { getPartnerById } from "@/data/partners";
-import { serviceAreas } from "@/data/service-areas";
 import { requireArea } from "@/lib/auth/guard";
+import { loadServiceAreas } from "@/lib/installation/service-areas-db";
+import { loadPartners } from "@/lib/installation/partners-db";
+import { AreaCreateForm, AreaEditForm } from "./area-forms";
+
+export const dynamic = "force-dynamic";
 
 const availabilityLabel = {
   verfuegbar: { label: "Montage verfügbar", variant: "success" },
@@ -12,50 +15,66 @@ const availabilityLabel = {
 export default async function AdminMontagegebietePage() {
   await requireArea("gebiete");
 
+  const [areas, partners] = await Promise.all([loadServiceAreas(), loadPartners()]);
+  const partnerOptions = partners.map((p) => ({
+    id: p.id,
+    label: `${p.companyName} (${p.partnerNumber})`,
+  }));
+  const partnerNames = new Map(partners.map((p) => [p.id, p.companyName]));
+
   return (
     <div>
       <h1 className="text-2xl font-semibold">Montagegebiete</h1>
-      <p className="mt-2 text-sm text-muted">
-        DEMO-PLZ-Bereiche für Bremen, den Korridor bis Hamburg und Hamburg –
-        vor dem Livegang fachlich prüfen. Mit der Supabase-Anbindung (Phase 2)
-        werden Gebiete hier direkt bearbeitbar; Änderungen werden protokolliert.
+      <p className="mt-2 max-w-3xl text-sm text-muted">
+        Diese Postleitzahlbereiche entscheiden, ob wir einer Kundin oder einem
+        Kunden eine Montagevermittlung in Aussicht stellen. Der längste
+        passende PLZ-Treffer gewinnt. Änderungen wirken sofort auf die
+        PLZ-Prüfung unter /montage und im Konfigurator und werden protokolliert.
       </p>
-      <div className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-line bg-tint-soft text-heading">
-            <tr>
-              <th scope="col" className="px-4 py-3 font-medium">PLZ-Bereich</th>
-              <th scope="col" className="px-4 py-3 font-medium">Ort / Gebiet</th>
-              <th scope="col" className="px-4 py-3 font-medium">Region</th>
-              <th scope="col" className="px-4 py-3 font-medium">Verfügbarkeit</th>
-              <th scope="col" className="px-4 py-3 font-medium">Partner</th>
-              <th scope="col" className="px-4 py-3 font-medium">Max. Anfahrt</th>
-              <th scope="col" className="px-4 py-3 font-medium">Zusatzkosten</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {serviceAreas.map((a) => {
-              const avail = availabilityLabel[a.availability];
-              return (
-                <tr key={a.id}>
-                  <td className="px-4 py-3 font-medium text-heading">{a.plzPrefix}…</td>
-                  <td className="px-4 py-3">{a.place}</td>
-                  <td className="px-4 py-3 text-muted">{a.region}</td>
-                  <td className="px-4 py-3">
-                    <Badge variant={avail.variant}>{avail.label}</Badge>
-                  </td>
-                  <td className="px-4 py-3 text-muted">
-                    {a.partnerId ? (getPartnerById(a.partnerId)?.companyName ?? "–") : "–"}
-                  </td>
-                  <td className="px-4 py-3 text-muted">
-                    {a.maxTravelDistanceKm ? `${a.maxTravelDistanceKm} km` : "–"}
-                  </td>
-                  <td className="px-4 py-3 text-muted">{a.possibleSurcharge ?? "–"}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+
+      <div className="mt-6">
+        <AreaCreateForm partners={partnerOptions} />
+      </div>
+
+      <div className="mt-8 space-y-4">
+        {areas.map((a) => {
+          const avail = availabilityLabel[a.availability];
+          return (
+            <details
+              key={a.id}
+              className="rounded-card border border-line bg-white"
+            >
+              <summary className="flex cursor-pointer flex-wrap items-center gap-3 px-5 py-4">
+                <span className="font-medium text-heading">{a.plzPrefix}…</span>
+                <span className="text-ink">{a.place}</span>
+                <span className="text-sm text-muted">{a.region}</span>
+                <Badge variant={avail.variant}>{avail.label}</Badge>
+                {!a.active && <Badge variant="warning">inaktiv</Badge>}
+                {a.isDemo && <Badge variant="demo">Beispieldaten</Badge>}
+                <span className="ml-auto text-sm text-muted">
+                  {a.partnerId ? (partnerNames.get(a.partnerId) ?? "–") : "kein Partner"}
+                </span>
+              </summary>
+              <div className="border-t border-line px-5 py-4">
+                <AreaEditForm
+                  values={{
+                    id: a.id,
+                    plzPrefix: a.plzPrefix,
+                    place: a.place,
+                    region: a.region,
+                    availability: a.availability,
+                    partnerId: a.partnerId,
+                    maxTravelDistanceKm: a.maxTravelDistanceKm,
+                    possibleSurcharge: a.possibleSurcharge,
+                    internalNotes: a.internalNotes,
+                    active: a.active,
+                  }}
+                  partners={partnerOptions}
+                />
+              </div>
+            </details>
+          );
+        })}
       </div>
     </div>
   );
