@@ -19,8 +19,14 @@ das Kundenkonto; anschließend weisen Sie die Rolle in Supabase zu
 
 ## Was Sie noch erledigen müssen
 
+**Zuerst:** Die Veröffentlichung auf Vercel hängt an vier Umgebungsvariablen
+— Schritt für Schritt in [deployment-vercel.md](deployment-vercel.md).
+
 | Punkt | Aufwand | Wofür |
 | --- | --- | --- |
+| **Vercel-Umgebungsvariablen** | 5 Min | Ohne sie bricht jeder Build ab |
+| **Domain shop.heat-concept.de** verbinden | 10 Min | Ist im Vercel-Projekt noch nicht hinterlegt |
+| **Supabase Auth-URLs** auf die Domain stellen | 5 Min | Sonst zeigen Bestätigungs-Links auf localhost |
 | **Stripe-Testschlüssel** (3 Werte in `.env.local`) | 10 Min | Echter Checkout statt Demo-Modus, Webhook-Test |
 | **Registergericht** zu HRB 213597 | 2 Min | Pflichtangabe im Impressum |
 | **Umsatzsteuer-ID** (`DE…`) | 2 Min | Pflichtangabe im Impressum |
@@ -58,8 +64,8 @@ nirgends veröffentlicht — sie gehört nicht ins Impressum.
 
 1. Beschreibungstexte, Bilder und Varianten im Backend bearbeitbar machen —
    aktuell laufen sie über den Import (`npx tsx scripts/import-catalog.ts`).
-2. Montagegebiete und Partner im Backend bearbeitbar machen (Produkte sind es
-   bereits; die Seiten zeigen die Daten bisher nur an).
+   Preise, Bestände, Versandzeiten, Montagegebiete und Partner sind bereits
+   im Backend pflegbar.
 3. E-Mail-Versand anbinden (z. B. Resend) — die Abstraktion steht, es fehlt
    nur der Transport. Bis dahin landen Nachrichten im Postausgang.
 4. Gastbestellungen dem Kundenkonto zuordnen (aktuell erscheinen nur
