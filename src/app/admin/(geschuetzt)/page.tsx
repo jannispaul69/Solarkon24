@@ -29,7 +29,7 @@ export default async function AdminDashboardPage() {
   const pendingConsent = openRequests.filter(
     (r) => r.consent_partner_referral === null,
   );
-  const lowStock = getAllProducts().filter((p) => p.stock <= 10);
+  const lowStock = (await getAllProducts()).filter((p) => p.stock <= 10);
   const recentAudit = [...auditLogs].reverse().slice(0, 8);
   const recentRequests = [...requests].reverse().slice(0, 5);
 

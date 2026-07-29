@@ -55,7 +55,7 @@ export async function createLead(
   }
 
   await getStore().insert("leads", {
-    id: newId("lead"),
+    id: newId(),
     created_at: nowIso(),
     type: data.type as LeadType,
     name: data.name,

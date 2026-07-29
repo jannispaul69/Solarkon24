@@ -26,7 +26,7 @@ export async function priceCartAction(
   items: CartItemInput[],
   couponCode?: string | null,
 ): Promise<PricedCart> {
-  return priceCart(sanitizeItems(items), couponCode ?? null);
+  return await priceCart(sanitizeItems(items), couponCode ?? null);
 }
 
 export async function startCheckoutAction(
@@ -41,7 +41,7 @@ export async function startCheckoutAction(
     };
   }
 
-  const cart = priceCart(sanitizeItems(items), couponCode ?? null);
+  const cart = await priceCart(sanitizeItems(items), couponCode ?? null);
   if (cart.lines.length === 0) {
     return { error: "Ihr Warenkorb ist leer." };
   }

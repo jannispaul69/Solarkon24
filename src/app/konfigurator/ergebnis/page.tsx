@@ -16,6 +16,7 @@ import {
 } from "@/lib/configurator/engine";
 import { parseAnswersFromSearchParams } from "@/lib/configurator/schema";
 import { formatPrice } from "@/lib/format";
+import type { Product } from "@/types/catalog";
 import { EmailResultForm } from "./email-result-form";
 
 export const metadata: Metadata = {
@@ -53,7 +54,25 @@ export default async function ErgebnisPage({
     );
   }
 
-  const result = evaluateConfigurator(answers, getBundles());
+  const result = evaluateConfigurator(answers, await getBundles());
+  const storageProducts = (
+    await Promise.all(
+      result.storageRecommendation.productIds.map((id) => getProductById(id)),
+    )
+  ).filter((p): p is NonNullable<typeof p> => p !== undefined);
+  const bundleComponents = result.recommendation
+    ? (
+        await Promise.all(
+          (result.recommendation.product.bundle?.items ?? []).map(async (item) => ({
+            item,
+            component: await getProductById(item.productId),
+          })),
+        )
+      ).filter(
+        (x): x is { item: (typeof x)["item"]; component: NonNullable<(typeof x)["component"]> } =>
+          x.component !== undefined,
+      )
+    : [];
   const { recommendation, alternatives, plzCheck, storageRecommendation } = result;
 
   const summaryLines = [
@@ -77,7 +96,7 @@ export default async function ErgebnisPage({
       <h1 className="mt-3 text-3xl font-semibold">Ihr Konfigurationsergebnis</h1>
 
       {recommendation ? (
-        <RecommendationCard scored={recommendation} />
+        <RecommendationCard scored={recommendation} bundleItems={bundleComponents} />
       ) : (
         <Card className="mt-8">
           <CardBody>
@@ -120,12 +139,9 @@ export default async function ErgebnisPage({
             <h2 className="font-semibold text-heading">Speicher-Empfehlung</h2>
             <p className="mt-2 text-sm text-muted">{storageRecommendation.note}</p>
             <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {storageRecommendation.productIds
-                .map((id) => getProductById(id))
-                .filter((p): p is NonNullable<typeof p> => p !== undefined)
-                .map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
+              {storageProducts.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
             </div>
           </CardBody>
         </Card>
@@ -225,18 +241,14 @@ export default async function ErgebnisPage({
   );
 }
 
-function RecommendationCard({ scored }: { scored: ScoredBundle }) {
+function RecommendationCard({
+  scored,
+  bundleItems,
+}: {
+  scored: ScoredBundle;
+  bundleItems: { item: { productId: string; quantity: number }; component: Product }[];
+}) {
   const { product } = scored;
-  const bundleItems =
-    product.bundle?.items
-      .map((item) => ({
-        item,
-        component: getProductById(item.productId),
-      }))
-      .filter(
-        (x): x is { item: (typeof x)["item"]; component: NonNullable<(typeof x)["component"]> } =>
-          x.component !== undefined,
-      ) ?? [];
 
   return (
     <Card className="mt-8 border-primary/40">

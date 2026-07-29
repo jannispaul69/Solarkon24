@@ -55,6 +55,13 @@ export interface ConfiguratorResult {
   consultationReasons: string[];
 }
 
+/**
+ * Speicher, der ergänzend vorgeschlagen wird, wenn das empfohlene Set keinen
+ * enthält. Artikelnummer, weil sie die fachliche Produkt-ID ist.
+ * Vor dem Livegang über die Konfigurator-Regeln pflegbar machen.
+ */
+const STORAGE_UPSELL_SKU = "ANK-SB2-PRO";
+
 const ratingLabels: Record<SuitabilityRating, string> = {
   sehr_gut_geeignet: "Sehr gut geeignet",
   geeignet: "Geeignet",
@@ -227,7 +234,7 @@ export function evaluateConfigurator(
         ? "Da Sie überwiegend morgens und abends Strom verbrauchen, kann ein Speicher helfen, mehr Ihres Solarstroms selbst zu nutzen. Ob er sich rechnet, hängt vom Einzelfall ab."
         : "Ein Speicher kann Ihren Eigenverbrauch erhöhen. Ob er sich rechnet, hängt vom Einzelfall ab – gerne beraten wir Sie dazu."
       : "Nach Ihren Angaben ist ein Speicher aktuell nicht erforderlich. Die empfohlenen Systeme lassen sich später erweitern.",
-    productIds: storageRecommended ? ["sp-2"] : [],
+    productIds: storageRecommended ? [STORAGE_UPSELL_SKU] : [],
   };
 
   // PLZ / installation availability.

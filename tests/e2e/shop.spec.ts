@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const productSlug = "nordsun-410-solarmodul";
-const productName = "NordSun 410 Solarmodul (Demo)";
+const productSlug = "trina-solar-vertex-s-445";
+const productName = "Trina Solar Vertex S+ 445 W";
 
 /** Adds the demo product to the cart via the product detail page. */
 async function addProductToCart(page: Page) {
@@ -32,7 +32,7 @@ test.describe("Startseite", () => {
 });
 
 test.describe("Produktsuche", () => {
-  test("findet NordSun über die Header-Suche und öffnet das Ergebnis", async ({
+  test("findet Trina über die Header-Suche und öffnet das Ergebnis", async ({
     page,
   }) => {
     await page.goto("/");
@@ -40,12 +40,12 @@ test.describe("Produktsuche", () => {
     await page.getByRole("button", { name: "Produktsuche öffnen" }).click();
     await page
       .getByRole("searchbox", { name: "Produkte durchsuchen" })
-      .fill("NordSun");
+      .fill("Trina");
     await page.getByRole("button", { name: "Suchen" }).click();
 
-    await expect(page).toHaveURL(/\/shop\?q=NordSun/);
+    await expect(page).toHaveURL(/\/shop\?q=Trina/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /Suchergebnisse für „NordSun“/,
+      /Suchergebnisse für „Trina“/,
     );
 
     await page.getByRole("heading", { name: productName }).click();

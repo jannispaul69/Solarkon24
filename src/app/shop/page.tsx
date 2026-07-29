@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/product/product-card";
-import { categories, getAllProducts, searchProducts } from "@/lib/catalog";
+import { getAllProducts, loadCategories, searchProducts } from "@/lib/catalog";
+
+// Katalogseiten werden regelmäßig neu erzeugt, damit Änderungen aus dem
+// Adminbereich zeitnah sichtbar werden.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Shop – alle Produkte",
@@ -17,7 +21,8 @@ export default async function ShopPage({
 }) {
   const { q } = await searchParams;
   const query = q?.trim() ?? "";
-  const products = query ? searchProducts(query) : getAllProducts();
+  const products = query ? await searchProducts(query) : await getAllProducts();
+  const categories = await loadCategories();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

@@ -82,6 +82,7 @@ export class SupabaseStore implements DataStore {
       const { data, error } = await supabase
         .from("orders")
         .insert({
+          id: o.id,
           order_number: o.order_number,
           email: o.email,
           status: o.status,
@@ -120,6 +121,7 @@ export class SupabaseStore implements DataStore {
       const { data, error } = await supabase
         .from("installation_requests")
         .insert({
+          id: r.id,
           first_name: r.first_name,
           last_name: r.last_name,
           email: r.email,
@@ -179,6 +181,7 @@ export class SupabaseStore implements DataStore {
       const { data, error } = await supabase
         .from("leads")
         .insert({
+          id: l.id,
           lead_type: l.type,
           name: l.name,
           email: l.email,
@@ -205,6 +208,7 @@ export class SupabaseStore implements DataStore {
     if (table === "audit_logs") {
       const a = row as TableMap["audit_logs"];
       const { error } = await supabase.from("audit_logs").insert({
+        id: a.id,
         actor: a.actor,
         action: a.action,
         entity: a.entity,
@@ -218,6 +222,7 @@ export class SupabaseStore implements DataStore {
     if (table === "email_outbox") {
       const m = row as TableMap["email_outbox"];
       const { error } = await supabase.from("email_outbox").insert({
+        id: m.id,
         recipient: m.to,
         subject: m.subject,
         body: m.body,

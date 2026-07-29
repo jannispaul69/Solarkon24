@@ -22,7 +22,7 @@ export async function sendMail(
   const rendered = emailTemplates[template](data);
 
   await getStore().insert("email_outbox", {
-    id: newId("mail"),
+    id: newId(),
     created_at: nowIso(),
     to,
     subject: rendered.subject,

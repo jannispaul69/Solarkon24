@@ -1,4 +1,4 @@
-import { getProductById, getUnitPriceCents, getVariant } from "@/lib/catalog";
+import { getUnitPriceCents, getVariant, loadCatalog } from "@/lib/catalog";
 import { calculateShipping, type ShippingResult } from "@/lib/shipping";
 import { validateCoupon, type CouponValidation } from "@/lib/cart/coupons";
 import type { Product, ProductVariant } from "@/types/catalog";
@@ -37,15 +37,19 @@ export interface PricedCart {
 
 const MAX_QUANTITY_PER_LINE = 99;
 
-export function priceCart(
+export async function priceCart(
   items: CartItemInput[],
   couponCode?: string | null,
-): PricedCart {
+  /** Nur für Tests: Katalog injizieren statt aus der Datenbank zu laden. */
+  catalogOverride?: Product[],
+): Promise<PricedCart> {
+  const catalog = catalogOverride ?? (await loadCatalog());
+  const byId = new Map(catalog.filter((p) => p.active).map((p) => [p.id, p]));
   const lines: PricedCartLine[] = [];
   const unavailableIds: string[] = [];
 
   for (const item of items) {
-    const product = getProductById(item.productId);
+    const product = byId.get(item.productId);
     const quantity = Math.min(
       Math.max(1, Math.floor(item.quantity)),
       MAX_QUANTITY_PER_LINE,

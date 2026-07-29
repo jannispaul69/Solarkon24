@@ -41,7 +41,7 @@ function buildOrderRecord(
 ): OrderRecord {
   const { cart } = input;
   return {
-    id: newId("order"),
+    id: newId(),
     created_at: nowIso(),
     order_number: `SK-${Date.now().toString(36).toUpperCase()}`,
     email: null,

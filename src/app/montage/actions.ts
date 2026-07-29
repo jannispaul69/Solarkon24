@@ -79,7 +79,7 @@ export async function createInstallationRequest(
   }
   const data = parsed.data;
 
-  const requestId = newId("mont");
+  const requestId = newId();
   const now = nowIso();
 
   // Photo uploads: type/size validated, stored under .data/uploads (dev).
@@ -171,7 +171,7 @@ export async function createInstallationRequest(
   });
 
   await store.insert("installation_request_status_history", {
-    id: newId("hist"),
+    id: newId(),
     request_id: requestId,
     from_status: null,
     to_status: "neu",
@@ -180,7 +180,7 @@ export async function createInstallationRequest(
     created_at: now,
   });
   await store.insert("installation_request_status_history", {
-    id: newId("hist"),
+    id: newId(),
     request_id: requestId,
     from_status: "neu",
     to_status: initialStatus,

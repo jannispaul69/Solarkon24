@@ -20,6 +20,10 @@ import { getBestsellers, getBundles } from "@/lib/catalog";
 import { ratgeberArticles } from "@/data/ratgeber";
 import { shopConfig } from "@/config/shop";
 
+// Katalogseiten werden regelmäßig neu erzeugt, damit Änderungen aus dem
+// Adminbereich zeitnah sichtbar werden.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: `${shopConfig.name} – Balkonkraftwerke und Solar-Komplettsets`,
   description:
@@ -188,9 +192,9 @@ function Advantages() {
   );
 }
 
-function FeaturedProducts() {
-  const bundles = getBundles().slice(0, 3);
-  const bestsellers = getBestsellers()
+async function FeaturedProducts() {
+  const bundles = (await getBundles()).slice(0, 3);
+  const bestsellers = (await getBestsellers())
     .filter((p) => !p.bundle)
     .slice(0, 4);
 

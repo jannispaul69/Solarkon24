@@ -3,9 +3,13 @@ import {
   evaluateConfigurator,
   type ConfiguratorAnswers,
 } from "@/lib/configurator/engine";
-import { getBundles } from "@/lib/catalog";
+import { products } from "@/data/products";
 
-const bundles = getBundles();
+// Fixture aus dem typisierten Katalog — die Engine ist rein und braucht
+// keine Datenbank. Produkt-ID ist wie in der Anwendung die Artikelnummer.
+const bundles = products
+  .filter((p) => p.active && p.bundle)
+  .map((p) => ({ ...p, id: p.sku }));
 
 const baseAnswers: ConfiguratorAnswers = {
   placement: "balkon",
@@ -24,12 +28,12 @@ describe("evaluateConfigurator", () => {
   it("recommends set-balkon-800 for balcony answers and excludes flat-roof sets", () => {
     const result = evaluateConfigurator(baseAnswers, bundles);
 
-    expect(result.recommendation?.product.id).toBe("set-balkon-800");
+    expect(result.recommendation?.product.id).toBe("SK-SET-B800");
     expect(result.recommendation?.rating).toBe("sehr_gut_geeignet");
 
     const excludedIds = result.excluded.map((e) => e.product.id);
-    expect(excludedIds).toContain("set-flachdach-1600");
-    expect(excludedIds).toContain("set-garage-2000");
+    expect(excludedIds).toContain("SK-SET-FD1780");
+    expect(excludedIds).toContain("SK-SET-G1840");
     for (const e of result.excluded) {
       expect(e.reason).toContain("Montageort");
     }
@@ -48,10 +52,10 @@ describe("evaluateConfigurator", () => {
       bundles,
     );
 
-    expect(result.recommendation?.product.id).toBe("set-garage-2000");
+    expect(result.recommendation?.product.id).toBe("SK-SET-G1840");
     // The storage-less flat-roof set is only an alternative.
     expect(result.alternatives.map((a) => a.product.id)).toContain(
-      "set-flachdach-1600",
+      "SK-SET-FD1780",
     );
   });
 
@@ -75,13 +79,13 @@ describe("evaluateConfigurator", () => {
       bundles,
     );
     const excludedIds = result.excluded.map((e) => e.product.id);
-    expect(excludedIds).toContain("set-flachdach-1600");
-    expect(excludedIds).toContain("set-garage-2000");
+    expect(excludedIds).toContain("SK-SET-FD1780");
+    expect(excludedIds).toContain("SK-SET-G1840");
     // Die Terrassen-tauglichen Sets scheitern am Budget, nicht am Montageort.
     expect(
       result.excluded
         .filter((e) =>
-          ["set-flachdach-1600", "set-garage-2000"].includes(e.product.id),
+          ["SK-SET-FD1780", "SK-SET-G1840"].includes(e.product.id),
         )
         .every((e) => e.reason.includes("Budget")),
     ).toBe(true);
@@ -94,7 +98,7 @@ describe("evaluateConfigurator", () => {
       { ...baseAnswers, storage: "ja" },
       bundles,
     );
-    expect(result.recommendation?.product.id).toBe("set-balkon-speicher");
+    expect(result.recommendation?.product.id).toBe("SK-SET-BSP");
     expect(result.recommendation?.product.bundle?.includesStorage).toBe(true);
   });
 
@@ -113,7 +117,7 @@ describe("evaluateConfigurator", () => {
     );
     expect(result.recommendation?.product.bundle?.includesStorage).toBe(false);
     expect(result.storageRecommendation.recommended).toBe(true);
-    expect(result.storageRecommendation.productIds).toContain("sp-2");
+    expect(result.storageRecommendation.productIds).toContain("ANK-SB2-PRO");
   });
 
   it("does not recommend storage when the recommended set already includes one", () => {

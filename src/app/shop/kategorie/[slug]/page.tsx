@@ -1,12 +1,16 @@
+// Katalogseiten werden regelmäßig neu erzeugt, damit Änderungen aus dem
+// Adminbereich zeitnah sichtbar werden.
+export const revalidate = 60;
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product/product-card";
-import { categories, getCategory, getProductsByCategory } from "@/lib/catalog";
+import { getCategory, getProductsByCategory, loadCategories } from "@/lib/catalog";
 import type { CategorySlug } from "@/types/catalog";
 
-export function generateStaticParams() {
-  return categories.map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await loadCategories()).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const category = getCategory(slug);
+  const category = await getCategory(slug);
   if (!category) return {};
   return {
     title: { absolute: category.seoTitle },
@@ -30,10 +34,10 @@ export default async function CategoryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const category = getCategory(slug);
+  const category = await getCategory(slug);
   if (!category) notFound();
 
-  const products = getProductsByCategory(category.slug as CategorySlug);
+  const products = await getProductsByCategory(category.slug as CategorySlug);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

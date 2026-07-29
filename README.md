@@ -1,29 +1,32 @@
-# Solarkon
+# Solarkon24
 
 Deutscher Online-Shop für Balkonkraftwerke und kleinere
-Photovoltaik-Komplettsysteme. Der Name **Solarkon** ist eine Kombination aus
-„Solar“ und „Balkon“. Der Shop verbindet vier Geschäftsbereiche:
+Photovoltaik-Komplettsysteme, betrieben von der **HeatConcept Solutions
+GmbH**. Der Name **Solarkon24** ist eine Kombination aus „Solar“ und
+„Balkon“. Der Shop verbindet vier Geschäftsbereiche:
 
 1. Verkauf einzelner Produkte und Zubehörteile
 2. Interaktiver Konfigurator für passende Komplettsets
 3. Vermittlung ausgewählter Montagepartner (Bremen, Umland, Korridor bis Hamburg)
 4. Beratung und Lead-Generierung
 
-> **Entwicklungsstand:** Produktionsnaher MVP. Alle Produkte, Marken,
-> Montagepartner, PLZ-Gebiete und Rechtstexte sind **gekennzeichnete
-> Demo-Daten bzw. Platzhalter** und müssen vor dem Livegang ersetzt werden
-> (siehe `docs/go-live-checklist.md`).
+> **Entwicklungsstand:** Produktionsnaher Stand mit angebundener Supabase-
+> Datenbank. Die Produkte sind real, ihre **Preise und technischen Angaben
+> aber noch nicht freigegeben** (`data_provisional`). Montagepartner,
+> PLZ-Gebiete und Rechtstexte sind weiterhin Platzhalter bzw. Beispieldaten
+> (siehe `docs/go-live-checklist.md` und `docs/naechste-schritte.md`).
 
 ## Marke
 
-- Markenname: **Solarkon** (konsistent in Navigation, Titeln, Metadaten,
+- Markenname: **Solarkon24** (konsistent in Navigation, Titeln, Metadaten,
   E-Mails, Adminbereich, Footer, strukturierten Daten).
 - Platzhalter-Logo: typografischer Schriftzug in `src/components/logo.tsx` –
   an einer Stelle austauschbar gegen eine Bild-/SVG-Datei.
-- Farbwelt Blau/Hellblau als Design-Tokens in `src/app/globals.css`
-  (Primär `#1463d6`, Dunkelblau `#0b2a4a`, Hellblau `#dceeff`,
-  Akzent `#38bdf8`, Seitenhintergrund `#f7fafd`). Kontraste sind im
-  Token-Kommentar dokumentiert; der Akzentton ist rein dekorativ.
+- Farbwelt nach dem HeatConcept-Logo als Design-Tokens in
+  `src/app/globals.css` (Primärrot `#be1622`, Anthrazit `#2f363c`,
+  heller Rotton `#fbe3e5`, Akzent-Orange `#f5851f`, Seitenhintergrund
+  `#faf9f8`). Kontraste sind im Token-Kommentar dokumentiert; der Akzentton
+  ist rein dekorativ.
 
 ## Voraussetzungen
 
@@ -39,10 +42,11 @@ cp .env.example .env.local   # Werte eintragen (siehe unten)
 npm run dev                  # http://localhost:3000
 ```
 
-Ohne weitere Konfiguration läuft die Anwendung vollständig lokal:
-Katalog aus typisierten Demo-Daten, Bestellungen/Anfragen im Datei-Store
-unter `.data/` (gitignored), Checkout im Demo-Modus, E-Mails nur als
-Protokoll im Admin-Postausgang.
+Mit gesetzten Supabase-Variablen laufen Katalog, Bestellungen, Anfragen und
+Protokolle über die Datenbank. Fehlt der Service-Role-Key, weicht die
+Anwendung für Schreibzugriffe auf einen Dateispeicher unter `.data/`
+(gitignored) aus. Ohne Stripe-Schlüssel läuft der Checkout im Demo-Modus;
+E-Mails werden grundsätzlich nur im Admin-Postausgang protokolliert.
 
 ## Umgebungsvariablen
 
@@ -55,9 +59,9 @@ committen.
 | `STRIPE_SECRET_KEY` | Stripe-Testmodus-Schlüssel; ohne ihn läuft der Demo-Checkout |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Öffentlicher Stripe-Schlüssel |
 | `STRIPE_WEBHOOK_SECRET` | Signaturprüfung des Webhooks |
-| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase-Client (Phase 2) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Nur serverseitig (Phase 2) |
-| `ADMIN_PASSWORD` | Passwort für `/admin/login` (Dev-Vorgabe: `solarkon-dev`) |
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase-Client (Katalog, Auth) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Nur serverseitig; nötig für Gastbestellungen und Protokolle |
+
 
 ## Datenbankeinrichtung (Supabase)
 
@@ -72,9 +76,14 @@ supabase db push          # Migrationen anwenden
 psql "$DATABASE_URL" -f supabase/seed.sql   # Demo-Seeds einspielen
 ```
 
-Die Anwendung nutzt aktuell eine Datei-Store-Abstraktion (`src/lib/store`)
-mit identischen Tabellen-/Spaltennamen; der Umstieg auf Supabase betrifft nur
-diese Schicht sowie `src/lib/catalog.ts` (siehe `docs/architecture.md`).
+Der Produktkatalog wird einmalig aus den typisierten Daten importiert:
+
+```bash
+IMPORT_PASSWORD='…' npx tsx scripts/import-catalog.ts
+```
+
+Danach ist die Datenbank die führende Quelle; gepflegt wird im Adminbereich
+(`src/lib/catalog.ts` liest ausschließlich aus Supabase).
 
 ## Stripe-Testmodus
 
@@ -137,29 +146,35 @@ stellen. Vollständige Liste: `docs/go-live-checklist.md`.
 ## Admin-Zugang im Entwicklungsmodus
 
 - URL: `http://localhost:3000/admin`
-- Passwort: Wert von `ADMIN_PASSWORD` aus `.env.local`
-  (Vorgabe der Entwicklungsumgebung: `solarkon-dev`)
+- Anmeldung persönlich über Supabase Auth; der eingerichtete Zugang steht in
+  `docs/naechste-schritte.md`. Welche Bereiche sichtbar sind, hängt von der
+  Rolle ab (`administrator`, `shop_manager`, `kundenservice`,
+  `montage_koordinator`, `redakteur` — Tabelle `user_roles`).
 - Enthält: Dashboard, Bestellungen, Montageanfragen (inkl. Statushistorie,
   Partnerzuordnung, Einwilligungs-Prüfung), Leads, Produkte (lesend),
-  Partner, Montagegebiete, E-Mail-Postausgang.
+  Partner, Montagegebiete, E-Mail-Postausgang. Produkte sind bearbeitbar
+  (Preis, Bestand, Lieferstatus, Versandzeit, Versandklasse, Sichtbarkeit);
+  jede Änderung landet im Audit-Log.
 
 ## Austausch der Platzhalter
 
 Alle veränderbaren Unternehmens- und Markendaten liegen zentral in
 `src/config/shop.ts`:
-`[UNTERNEHMENSNAME]`, `[DOMAIN]`, `[ADRESSE]`, `[E-MAIL]`, `[TELEFON]`,
-`[UMSATZSTEUER_ID]`, `[HANDELSREGISTER]`, `[GESCHÄFTSFÜHRUNG]`.
+Offen sind dort nur noch `[REGISTERGERICHT]` und `[UMSATZSTEUER_ID]`.
 Rechtstexte (`/impressum`, `/datenschutz`, `/agb`, `/widerruf`) sind
 Platzhalter und müssen anwaltlich geprüft ersetzt werden.
 
 ## Bekannte Einschränkungen (MVP)
 
-- Kundenkonto/Login, Admin-CRUD für Produkte sowie der Supabase-Adapter des
-  Datastores folgen in Phase 2 (Schema und Abstraktionen sind vorbereitet).
+- Beschreibungstexte, Bilder und Varianten werden über den Katalog-Import
+  gepflegt, nicht im Backend.
+- Montagegebiete und Partner werden im Backend nur angezeigt, noch nicht
+  bearbeitet.
+- Gastbestellungen werden dem Kundenkonto nicht automatisch zugeordnet.
 - Rate Limiting ist in-memory (pro Instanz) — vor Produktion durch einen
   geteilten Store ersetzen.
 - E-Mail-Versand ist bewusst deaktiviert (nur Outbox-Protokoll).
-- Produktbilder sind gebrandete Platzhalter; echte Fotos folgen.
+- Produktbilder sind Symbolbilder von Unsplash; echte Produktfotos folgen.
 - `npm audit` meldet Findings ausschließlich in der dev-seitigen
   ESLint-Toolchain (brace-expansion); kein Laufzeit-Risiko.
 

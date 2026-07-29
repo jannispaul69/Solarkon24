@@ -19,7 +19,7 @@ const ACTOR = "admin"; // Phase 2: real user identity via Supabase Auth.
 
 async function audit(action: string, entityId: string, details: string) {
   await getStore().insert("audit_logs", {
-    id: newId("audit"),
+    id: newId(),
     created_at: nowIso(),
     actor: ACTOR,
     action,
@@ -46,7 +46,7 @@ export async function updateRequestStatus(
     updated_at: nowIso(),
   });
   await store.insert("installation_request_status_history", {
-    id: newId("hist"),
+    id: newId(),
     request_id: requestId,
     from_status: request.status,
     to_status: newStatus,
@@ -105,7 +105,7 @@ export async function assignPartner(
     updated_at: nowIso(),
   });
   await store.insert("installation_request_status_history", {
-    id: newId("hist"),
+    id: newId(),
     request_id: requestId,
     from_status: request.status,
     to_status: "partner_ausgewaehlt",
@@ -153,7 +153,7 @@ export async function transmitToPartner(
     updated_at: now,
   });
   await store.insert("installation_request_status_history", {
-    id: newId("hist"),
+    id: newId(),
     request_id: requestId,
     from_status: request.status,
     to_status: "an_partner_uebermittelt",

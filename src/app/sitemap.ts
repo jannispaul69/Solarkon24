@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { shopConfig } from "@/config/shop";
-import { categories, getAllProducts } from "@/lib/catalog";
+import { getAllProducts, loadCategories } from "@/lib/catalog";
 import { ratgeberArticles } from "@/data/ratgeber";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = shopConfig.baseUrl;
 
   const staticPages = [
@@ -29,13 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.7,
   }));
 
-  const categoryPages = categories.map((c) => ({
+  const categoryPages = (await loadCategories()).map((c) => ({
     url: `${base}/shop/kategorie/${c.slug}`,
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
 
-  const productPages = getAllProducts().map((p) => ({
+  const productPages = (await getAllProducts()).map((p) => ({
     url: `${base}/shop/produkt/${p.slug}`,
     changeFrequency: "weekly" as const,
     priority: 0.8,

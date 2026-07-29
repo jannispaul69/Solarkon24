@@ -89,8 +89,15 @@ export function getStoreKind(): "supabase" | "datei" {
   return isSupabaseConfigured() ? "supabase" : "datei";
 }
 
-export function newId(prefix: string): string {
-  return `${prefix}_${crypto.randomUUID()}`;
+/**
+ * Erzeugt die fachliche ID eines Datensatzes.
+ *
+ * Bewusst eine reine UUID: Sie ist zugleich der Primärschlüssel in Supabase,
+ * sodass Datei- und Datenbankspeicher dieselbe Identität verwenden und ein
+ * späteres getById() den Datensatz auch wiederfindet.
+ */
+export function newId(): string {
+  return crypto.randomUUID();
 }
 
 export function nowIso(): string {

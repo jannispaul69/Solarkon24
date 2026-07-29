@@ -4,6 +4,10 @@ import { ProductCard } from "@/components/product/product-card";
 import { ButtonLink } from "@/components/ui/button";
 import { getBundles } from "@/lib/catalog";
 
+// Katalogseiten werden regelmäßig neu erzeugt, damit Änderungen aus dem
+// Adminbereich zeitnah sichtbar werden.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Komplettsets – Balkonkraftwerk-Sets und Solaranlagen",
   description:
@@ -11,8 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/komplettsets" },
 };
 
-export default function KomplettsetsPage() {
-  const bundles = getBundles();
+export default async function KomplettsetsPage() {
+  const bundles = await getBundles();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

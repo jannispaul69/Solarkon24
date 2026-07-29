@@ -43,7 +43,7 @@ export async function emailConfiguratorResult(
   const data = parsed.data;
 
   await getStore().insert("leads", {
-    id: newId("lead"),
+    id: newId(),
     created_at: nowIso(),
     type: "konfigurator_ergebnis",
     name: data.name,

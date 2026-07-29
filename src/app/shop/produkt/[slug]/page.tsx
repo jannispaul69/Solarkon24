@@ -1,3 +1,7 @@
+// Katalogseiten werden regelmäßig neu erzeugt, damit Änderungen aus dem
+// Adminbereich zeitnah sichtbar werden.
+export const revalidate = 60;
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,8 +22,8 @@ import {
   getProductBySlug,
 } from "@/lib/catalog";
 
-export function generateStaticParams() {
-  return getAllProducts().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getAllProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -28,7 +32,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return {};
   return {
     title: { absolute: product.seoTitle },
@@ -47,13 +51,13 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const category = getCategory(product.categorySlug);
-  const accessories = product.recommendedAccessories
-    .map((id) => getProductById(id))
-    .filter((p): p is NonNullable<typeof p> => p !== undefined);
+  const category = await getCategory(product.categorySlug);
+  const accessories = (
+    await Promise.all(product.recommendedAccessories.map((id) => getProductById(id)))
+  ).filter((p): p is NonNullable<typeof p> => p !== undefined);
   const available =
     product.shipping.deliveryStatus !== "nicht_verfuegbar" && product.stock > 0;
   const specGroups = [...new Set(product.specs.map((s) => s.group))];

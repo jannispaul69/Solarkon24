@@ -77,7 +77,7 @@ test.describe("Montage", () => {
       }),
     ).toBeVisible();
     await expect(page.getByText("Ihre Anfragenummer:")).toBeVisible();
-    await expect(page.getByText(/mont_[0-9a-f-]+/)).toBeVisible();
+    await expect(page.getByText(/[0-9a-f]{8}-[0-9a-f]{4}-/)).toBeVisible();
     // Status message from the automatic PLZ check for the Bremen area.
     await expect(
       page.getByText(

@@ -42,7 +42,7 @@ test.describe("Konfigurator", () => {
     await answerQuestion(
       page,
       "Wie viel Fläche ist ungefähr verfügbar?",
-      /Bis ca\. 3 m²/,
+      /Ca\. 3–6 m²/,
     );
     await answerQuestion(
       page,
